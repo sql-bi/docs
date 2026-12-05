@@ -502,7 +502,7 @@ These are the rules we suggest applying:
 - [Authentication](https://code.claude.com/docs/en/authentication): the sign-in process and the plans.
 - [MCP servers](https://code.claude.com/docs/en/mcp): the `claude mcp add` command, the scopes, and the JSON schema.
 - [Permissions](https://code.claude.com/docs/en/permissions): the modes, the rules, and the trust of a folder.
-- [Discover plugins](https://code.claude.com/docs/en/discover-plugins): the `/plugin` commands and the marketplaces.
+- [Discover plugins](https://code.claude.com/docs/en/plugins/install): the `/plugin` commands and the marketplaces.
 - [anthropics/claude-code](https://github.com/anthropics/claude-code): the repository of the client.
 - [ContosoDemo10k.zip](https://www.sqlbi.com/wp-content/uploads/ContosoDemo10k.zip): the sample model used in this article.
 - [Download Node.js](https://nodejs.org/en/download): the LTS installer and the standalone archive, both providing `npm` and `npx`.
