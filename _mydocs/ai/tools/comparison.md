@@ -120,7 +120,7 @@ npm install -g @microsoft/powerbi-report-authoring-cli@latest @microsoft/powerbi
 - [MCP servers in Codex](https://learn.chatgpt.com/docs/extend/mcp): the configuration shared by Codex CLI and the ChatGPT desktop app.
 - [MCP servers in Claude Code](https://code.claude.com/docs/en/mcp): the scopes and the JSON schema.
 - [MCP in Google Antigravity](https://antigravity.google/docs/mcp/): the configuration files, the JSON schema, and every property.
-- [MCP servers in Grok Build](https://docs.x.ai/build/features/mcp-servers): the TOML configuration and the compatibility with Claude Code.
+- [MCP servers in Grok Build](https://docs.grok.com/build/features/mcp-servers): the TOML configuration and the compatibility with Claude Code.
 - [MCP configuration in Kiro](https://kiro.dev/docs/mcp/configuration/): the two files and every property.
 - [MCP servers in Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/): the JSON schema and the approval of a project server.
 

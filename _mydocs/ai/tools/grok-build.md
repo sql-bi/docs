@@ -24,7 +24,7 @@ Grok Build reads the configuration of Claude Code without any setting: marketpla
 - **Power BI Desktop**, installed.
 - **[Node.js](https://nodejs.org/en/download) 22 or later**. The Power BI Authoring MCP server is started with `npx`, which is part of Node.js. A new machine does not have it, so step 1 installs it.
 - **Microsoft Visual C++ 2015 Redistributable or later**. The WinGet package installs it as a dependency. If you use the installer of SpaceXSI or npm, install it separately when the client does not start.
-- A **SpaceXSI account with a plan that includes Grok Build**, or a **SpaceXSI API key** with credits. Check the [plans page](https://x.ai/pricing) before you start.
+- A **SpaceXSI account with a plan that includes Grok Build**, or a **SpaceXSI API key** with credits. Check the [plans page](https://grok.com/pricing) before you start.
 - **[Git for Windows](https://git-scm.com/downloads/win)**. The repository of the skills is downloaded with `git`, and Windows does not include it. Step 11 installs it.
 - **Acceptance of the [license terms](https://go.microsoft.com/fwlink/?LinkId=2381247) of the Power BI Authoring MCP server**, once. Version 1.0 and later require it. The registration snippet of this guide accepts them with the `--accepteula` argument.
 - **Write permission** on any semantic model you modify. The MCP server follows the same rules as the Power BI external tools.
@@ -507,12 +507,12 @@ These are the rules we suggest applying:
 
 ## References
 
-- [Grok Build](https://docs.x.ai/build/overview): the installation methods and the sign-in process.
-- [MCP servers](https://docs.x.ai/build/features/mcp-servers): the `grok mcp add` command and the TOML configuration.
-- [Settings](https://docs.x.ai/build/settings): the position of `config.toml` on Windows.
-- [Permissions](https://docs.x.ai/build/features/permissions): the three modes and the rules.
-- [Skills, plugins, and marketplaces](https://docs.x.ai/build/features/skills-plugins-marketplaces): the folders of the skills and the compatibility with Claude Code.
-- [x.ai plans](https://x.ai/pricing): the plans that include Grok Build.
+- [Grok Build](https://docs.grok.com/build/overview): the installation methods and the sign-in process.
+- [MCP servers](https://docs.grok.com/build/features/mcp-servers): the `grok mcp add` command and the TOML configuration.
+- [Settings](https://docs.grok.com/build/settings): the position of `config.toml` on Windows.
+- [Permissions](https://docs.grok.com/build/features/permissions): the three modes and the rules.
+- [Skills, plugins, and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces): the folders of the skills and the compatibility with Claude Code.
+- [Grok plans](https://grok.com/pricing): the plans that include Grok Build.
 - [ContosoDemo10k.zip](https://www.sqlbi.com/wp-content/uploads/ContosoDemo10k.zip): the sample model used in this article.
 - [Download Node.js](https://nodejs.org/en/download): the LTS installer and the standalone archive, both providing `npm` and `npx`.
 - [Schniz/fnm](https://github.com/Schniz/fnm): the Fast Node Manager, one of the options that does not require administrator rights.
