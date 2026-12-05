@@ -489,7 +489,7 @@ These are the rules we suggest applying:
 - [Desktop quickstart](https://code.claude.com/docs/en/desktop-quickstart): the installation and the first session.
 - [MCP servers](https://code.claude.com/docs/en/mcp): the JSON schema and the scopes.
 - [Permissions](https://code.claude.com/docs/en/permissions): the modes and the trust of a folder.
-- [Discover plugins](https://code.claude.com/docs/en/discover-plugins): the marketplaces and the panel of the plugins.
+- [Discover plugins](https://code.claude.com/docs/en/plugins/install): the marketplaces and the panel of the plugins.
 - [Download Claude](https://claude.com/download): the installer for Windows.
 - [ContosoDemo10k.zip](https://www.sqlbi.com/wp-content/uploads/ContosoDemo10k.zip): the sample model used in this article.
 - [Download Node.js](https://nodejs.org/en/download): the LTS installer and the standalone archive, both providing `npm` and `npx`.
