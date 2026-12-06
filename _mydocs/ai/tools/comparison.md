@@ -61,7 +61,7 @@ Three of the eleven are published in the Microsoft Store. Nine of them are on Wi
 | Claude Code | `claude mcp add` | `%USERPROFILE%\.claude.json` | JSON |
 | Google Antigravity | the MCP Servers panel | `%USERPROFILE%\.gemini\config\mcp_config.json` | JSON |
 | Grok Build | `grok mcp add` | `%USERPROFILE%\.grok\config.toml` | TOML |
-| Grok Build desktop app | the file `mcp.json` | `%USERPROFILE%\.cursor\mcp.json`, or `.cursor\mcp.json` in the project | JSON |
+| Grok Build desktop app | the file `mcp.json` | `%USERPROFILE%\.cursor\mcp.json` | JSON |
 | Kiro | the MCP Servers panel | `%USERPROFILE%\.kiro\settings\mcp.json` | JSON |
 | Qwen Code | `qwen mcp add` | `%USERPROFILE%\.qwen\settings.json` | JSON |
 

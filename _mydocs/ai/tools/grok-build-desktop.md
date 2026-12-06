@@ -15,7 +15,7 @@ Sample model used in all the steps: **[ContosoDemo10k.zip](https://www.sqlbi.com
 
 At the end you have an agent in a desktop window that reads and writes the semantic model, and that also creates and validates report pages.
 
-One clarification on the name. **Grok Build** is a family of products from SpaceXSI (formerly xAI). This article covers the **desktop app**, which was named Cursor until the end of November 2026. It opens in two views: the **Agents Window**, which this article uses, and the **editor**. Both views read the same configuration files. The **terminal client**, which you start with `grok`, has [its own article](grok-build.md). Other programs with a similar name, such as the graphical front ends for the `grok` command, are independent projects.
+One clarification on the name. **Grok Build** is a family of products from SpaceXSI (formerly xAI). This article covers the **desktop app**, which was named Cursor until the end of November 2026. The app opens in the **Agents Window**. The **terminal client**, which you start with `grok`, has [its own article](grok-build.md). Other programs with a similar name, such as the graphical front ends for the `grok` command, are independent projects.
 
 ## Requirements
 
@@ -158,11 +158,11 @@ The title bar shows **ContosoDemo10k**. You use that name in step 6.
 
 ## Step 4: open the app, sign in, and set the approvals
 
-1. Start **Grok Build** from the Start menu.
+1. Start **Grok Build** from the Start menu. The app opens in the Agents Window. There is no command to open that view.
 2. Sign in when the app asks. The browser opens, you authenticate, and the control returns to the app.
-3. Choose **File > Open Folder** and open `C:\Demo`.
-4. Press `Ctrl+Shift+P` and run **Open Agents Window**. The workspace follows to the new view. To go back to the editor, run **Open IDE** from the same palette. <!-- VERIFY on VM: the command name Open Agents Window, and that C:\Demo is the workspace of the Agents Window after the switch. If it is not, write how to select the folder when you start a new agent (shortcut Ctrl+N). -->
-5. Set the approval mode. Open **Settings > Agents > Approvals & Execution** and select **Allowlist**. Leave the MCP allowlist empty. <!-- VERIFY on VM: the exact path and label. One page of the documentation writes Settings > Agents > Execution and Approvals. Also write the mode that a new installation shows, and whether Allowlist is available on the Free plan. -->
+3. Set the approval mode. Open **Settings > Agents > Approvals & Execution** and select **Allowlist**. Leave the MCP allowlist empty. <!-- VERIFY on VM: the exact path and label. One page of the documentation writes Settings > Agents > Execution and Approvals. Also write the mode that a new installation shows, and whether Allowlist is available on the Free plan. -->
+
+You do not open `C:\Demo` in this step. The MCP server of step 5 is registered for the user, and it starts regardless of the folder. You use `C:\Demo` later, as the folder of the sample and of the Power BI project.
 
 The mode controls when the agent asks before it runs a tool. The app has three modes:
 
@@ -176,25 +176,23 @@ Keep **Allowlist** for this setup, so that every call to the MCP server is visib
 
 There is no extension to install. The server is an npm package, and the app starts it on demand.
 
-The app reads two files named `mcp.json`: `%USERPROFILE%\.cursor\mcp.json`, which applies to every folder, and `.cursor\mcp.json` in the folder of the project. The two are merged, and the project wins where both declare the same server name. The folder is still called `.cursor`, because the app kept the configuration model of its previous name.
-
-**We use the file of the project.** The Power BI Authoring MCP server is useful where you work on a model, and declaring it for the user loads it in every other session you open. The alternative methods show the file of the user.
+**We use the file of the user**, `%USERPROFILE%\.cursor\mcp.json`. The folder is still called `.cursor`, because the app kept the configuration model of its previous name. With this file, the server starts regardless of the folder you work in. The app also reads `.cursor\mcp.json` in a project folder. We do not use that file here: opening the folder of the sample did not start a server declared only there.
 
 1. Create the folder, in the **command prompt**. If the folder exists, the command reports an error, and you can ignore it:
 
    ```text
-   mkdir C:\Demo\.cursor
+   mkdir %USERPROFILE%\.cursor
    ```
 
 2. Open the file in Notepad, in the same window:
 
    ```text
-   notepad C:\Demo\.cursor\mcp.json
+   notepad %USERPROFILE%\.cursor\mcp.json
    ```
 
-   Notepad asks whether to create the file. Select **Yes**.
+   If the file does not exist, Notepad asks whether to create it. Select **Yes**.
 
-3. Write this content:
+3. Write this content, if the file is new or empty:
 
    ```json
    {
@@ -208,28 +206,36 @@ The app reads two files named `mcp.json`: `%USERPROFILE%\.cursor\mcp.json`, whic
    }
    ```
 
-4. Save the file and close Notepad.
-5. Close the Grok Build windows and start the app again. The documentation asks for a restart after you edit the file. Open `C:\Demo` and the Agents Window again, as in step 4.
+   If the file already has a `mcpServers` object, add the entry `powerbi-modeling-mcp` inside that object, and keep the other servers. Do not replace the whole file.
 
-<!-- VERIFY on VM: (a) the Agents Window loads C:\Demo\.cursor\mcp.json from the project folder; (b) the entry "type": "stdio" is accepted (the examples of the documentation omit it, its table lists it as required); (c) a bare npx starts on Windows without the cmd /c form; (d) whether the restart is needed or a change of the file is picked up without it. -->
+4. Save the file and close Notepad.
+5. Select **Customize** in the sidebar. The page has a search box, **Search Plugins, Skills, MCPs...**, a **Browse Marketplace** button, a scope dropdown with **User** and **Workspaces**, and chips for Plugins, MCPs, Skills, Subagents, Rules, Commands, and Hooks. The dropdown only filters the view.
+6. Select the **MCPs** chip. The list has the sections **Needs Attention**, **Connected**, **Not Started**, and **Disabled**. A new server can appear under **Disabled**.
+7. Select the row of `powerbi-modeling-mcp`. The dialog **Configure powerbi-modeling-mcp** opens. Its heading is **Choose which source configures this MCP server.** It lists the source, with the path of the file, and a toggle.
+8. Turn on the toggle, then select **Done**. The dialog also has a **Reload** button. The row then shows **Starts with your next agent**, under **Not Started**.
+9. Start a **New Agent**. Press `Ctrl+N`, or press `Ctrl+Shift+P` and select **New Agent**. Send this prompt:
+
+   ```text
+   List the tools of powerbi-modeling-mcp
+   ```
+
+   The row of the server then shows **Connected**. The answer lists the tools of the server.
 
 {% include ai/mcp-eula-snippet-note.md %}
 
 The `--readonly` argument blocks every write operation. We suggest it for the first session, so that a wrong prompt cannot modify anything. Step 8 replaces it.
 
-Verify the registration. Select **Customize** in the sidebar, then **MCPs**. The list shows `powerbi-modeling-mcp`, with a toggle that is on. The toggle disables a server without removing it. When the server does not start, press `Ctrl+Shift+U` to open the Output panel, and select **MCP Logs**. <!-- VERIFY on VM: the sidebar entry Customize and its MCPs tab in the Agents Window, the state the list shows for a running server, and that the Output panel with MCP Logs (Ctrl+Shift+U) exists in the Agents Window and not only in the editor. -->
-
-The documentation describes one-click installation from the marketplace, and the file `mcp.json` for a custom server. It does not describe a form that adds a custom server in **Customize**. <!-- VERIFY on VM: whether Customize > MCPs has an Add or New custom server button that opens mcp.json or a form. If it does, write its exact label as the alternative to the file. -->
+The same page has a **New MCP Server** row, with the text **Add a Custom MCP Server**. This article uses the file, so we do not describe that form.
 
 ## Step 6: connect to Power BI Desktop
 
-Send this prompt:
+In the agent of step 5, or in a **New Agent** (`Ctrl+N`), send this prompt:
 
 ```text
 Connect to 'ContosoDemo10k' in Power BI Desktop
 ```
 
-The answer reports the model name and an active connection. In **Allowlist** mode, the first call to the MCP server raises an approval prompt in the chat. Select the arrow next to the name of the tool to see its arguments. Read it: it is the only checkpoint before a change. <!-- VERIFY on VM: where the prompt box for a new agent is (New Agent, shortcut Ctrl+N), and the exact words and buttons of the approval prompt for an MCP tool (for example Run, Allow, Reject). Write them in this paragraph. -->
+The answer reports the model name and an active connection. In **Allowlist** mode, the first call to the MCP server raises an approval prompt in the chat. Select the arrow next to the name of the tool to see its arguments. Read it: it is the only checkpoint before a change. <!-- VERIFY on VM: the exact words and buttons of the approval prompt for an MCP tool (for example Run, Allow, Reject). Write them in this paragraph. -->
 
 {% include ai/mcp-eula-connect-note.md %}
 
@@ -248,10 +254,10 @@ Both answers arrive in a few seconds. The chain works: Grok Build, MCP server, P
 
 The session started in read-only mode, so the next prompt would fail. Remove the restriction:
 
-1. Open the file again, in the **command prompt**:
+1. Open the file of the user again, in the **command prompt**:
 
    ```text
-   notepad C:\Demo\.cursor\mcp.json
+   notepad %USERPROFILE%\.cursor\mcp.json
    ```
 
 2. Remove `, "--readonly"` from the `args` array, so that the line reads:
@@ -261,9 +267,11 @@ The session started in read-only mode, so the next prompt would fail. Remove the
    ```
 
 3. Save the file and close Notepad.
-4. Close the Grok Build windows and start the app again. Open `C:\Demo` and the Agents Window, and connect again, as in step 6.
+4. Select **Customize**, then the **MCPs** chip, then the row of `powerbi-modeling-mcp`.
+5. Select **Reload**, then **Done**.
+6. Start a **New Agent** (`Ctrl+N`) and connect again, as in step 6.
 
-<!-- VERIFY on VM: that the restart is needed. Test whether the toggle in Customize > MCPs (off, then on) is enough to start the server with the new arguments. If it is, replace item 4 with the toggle. Also test that the write prompt below fails before the edit and works after it. -->
+<!-- VERIFY on VM: that Reload, then Done, then a New Agent, picks up the file without `--readonly`. Also test that the write prompt below fails before the edit and works after it. -->
 
 Then send this prompt:
 
@@ -349,7 +357,7 @@ Please, verify the folder names in the repository before you copy, because the l
 <video src="videos/AIsetup-skill-repo-clone.mp4" 
  autoplay loop muted width="500"></video>
  
-Close the Grok Build windows and start the app again, because the app discovers the skills when it starts. Open `C:\Demo` and the Agents Window. Select **Customize** in the sidebar, then **Skills**: the list shows `semantic-model-authoring` and `powerbi-report-cli`. You can also type `/` in the chat and search for the name of a skill. <!-- VERIFY on VM: that both skills appear in Customize > Skills and in the / menu after the copy, and whether the restart is needed. Check also that the Skills list shows no error for the references folders. -->
+Select **Customize** in the sidebar, then the **Skills** chip: the list shows `semantic-model-authoring` and `powerbi-report-cli`. You can also type `/` in a New Agent and search for the name of a skill. If the skills do not appear, start a **New Agent**, or close the app and start it again. <!-- VERIFY on VM: that both skills appear in Customize > Skills and in the / menu after the copy, and whether a New Agent or a restart is needed. Check also that the Skills list shows no error for the references folders. -->
 
 This combination is not documented by Microsoft or by SpaceXSI, and it can stop working with any update of the repository. Treat it as a manual installation and verify the result on the sample before you use it on a model that matters.
 
@@ -358,7 +366,7 @@ Do not install the **powerbi-authoring** plugin from a marketplace in addition t
 
 ## Step 12: connect the agent to the project
 
-Use the folder that contains the `.pbip` file, so that the agent sees both the model folder and the report folder. This is `C:\Demo` in this article, the folder that contains the file `.cursor\mcp.json` of step 5. When you open another folder, its `.cursor\mcp.json` does not follow: copy the file in the new folder, or declare the server in the file of the user. Then send this prompt:
+The files of the project are in `C:\Demo`. Open that folder in the app, so that the agent can read and write the report files. Choose **File > Open Folder** and select `C:\Demo`. The MCP server does not depend on this folder: it is already registered for the user. Then send this prompt:
 
 ```text
 Open semantic model from PBIP folder 'C:\Demo\ContosoDemo10k.SemanticModel'
@@ -417,8 +425,6 @@ On a model that matters, run the first session with **`--readonly`**, as in step
 
 ## Alternative installation methods
 
-**The file of the user.** Write the same content of step 5 in `%USERPROFILE%\.cursor\mcp.json`, instead of the file of the project. The server then loads in every folder you open. If the file already exists, add the entry `powerbi-modeling-mcp` inside the existing `mcpServers` object, and keep the other servers.
-
 **Manual installation.** Download the VSIX package of the Visual Studio Code extension of the MCP server, rename it with the `.zip` extension, extract it, and configure the path of the executable. This avoids the download that `npx` performs at every start:
 
 ```json
@@ -470,8 +476,8 @@ The `npx` command is a `.cmd` script on Windows, and a process that starts it wi
 
 {% include ai/mcp-eula-troubleshooting.md %}
 
-**The MCP server does not appear in the list of tools.**
-Open **Customize > MCPs**, verify that the toggle of `powerbi-modeling-mcp` is on, and read **MCP Logs** in the Output panel (`Ctrl+Shift+U`). Verify that the folder open in the app is the one that contains `.cursor\mcp.json`, and that the file has the name `mcp.json`, not `mcp.json.txt`. Restart the app after every edit of the file.
+**The MCP server does not appear, or it stays in Disabled or Not Started.**
+Open **Customize**, select the **MCPs** chip, and look in **Disabled** and **Not Started**. If the server is under **Disabled**, select the row, turn on the toggle in **Configure powerbi-modeling-mcp**, and select **Done**. If the row shows **Starts with your next agent**, start a **New Agent** (`Ctrl+N`) and send a message, for example `List the tools of powerbi-modeling-mcp`. The row then shows **Connected**. Verify that the file is `%USERPROFILE%\.cursor\mcp.json`, and that it has the name `mcp.json`, not `mcp.json.txt`.
 
 **The server does not start and the message contains `spawn npx ENOENT`.**
 Use the `cmd` form of the alternative installation methods, or the absolute path of the executable.
@@ -480,7 +486,7 @@ Use the `cmd` form of the alternative installation methods, or the absolute path
 An administrator enabled the network controls of the MCP servers. The sandbox is not available on Windows, so the server does not start. Ask the administrator to add an entry for the command with the network mode **No sandbox**.
 
 **Two definitions of the same server are active.**
-The file of the user and the file of the project use the same name, and the project wins. The terminal client of Grok Build also reads `.cursor\mcp.json`, and the same name in its own `config.toml` wins over it. Keep one definition of `powerbi-modeling-mcp`, and remove the other from **Customize > MCPs** or from the file.
+If you also created `.cursor\mcp.json` in a project folder, that entry uses the same name, and the project wins. The terminal client of Grok Build also reads `.cursor\mcp.json`, and the same name in its own `config.toml` wins over it. Keep one definition of `powerbi-modeling-mcp`, and remove the other from **Customize > MCPs** or from the file.
 
 **The agent runs the write operation and nobody asked.**
 The approval mode is **Auto-review** or **Run Everything**. Select **Allowlist** in **Settings > Agents > Approvals & Execution**, and remove the Power BI tools from the MCP allowlist.
@@ -522,17 +528,16 @@ Install Node.js, install the Grok Build desktop app, declare the **Power BI Auth
 These are the rules we suggest applying:
 
 - Use the **Allowlist** mode and keep the MCP allowlist empty, so that every call of a tool is visible.
-- Read **MCP Logs** in the Output panel when a server does not connect.
-- Declare the server in the file of the project, so that it does not load in every other session you open.
-- Restart the app after you edit `mcp.json` or copy a skill.
+- Look at **Customize > MCPs** when a server does not connect. Check the sections **Disabled** and **Not Started**.
+- Declare the server in the file of the user, so that it starts regardless of the folder you open.
+- After you edit `mcp.json`, select the server row, select **Reload**, then **Done**, and start a **New Agent**.
 - Register the server by its package name, instead of asking the agent to find it.
 - Verify the connection with a read-only prompt before any change.
 - Keep a backup of the model, or work on a PBIP project under source control.
 - Read the approval prompts.
 - Use `--readonly` for the first session on a model that matters.
 - Do not write the connection port in a script.
-- Open the folder of the project in the app, so that the model and the report are both visible to the agent.
-- For the report layer, use PBIP with PBIR, and save in Power BI Desktop before the agent iterates.
+- For the report layer, open the folder of the PBIP project in the app, use PBIP with PBIR, and save in Power BI Desktop before the agent iterates.
 
 ## References
 
