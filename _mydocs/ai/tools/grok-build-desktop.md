@@ -214,7 +214,7 @@ There is no extension to install. The server is an npm package, and the app star
 5. Select **Customize** in the sidebar. The page has a search box, **Search Plugins, Skills, MCPs...**, a **Browse Marketplace** button, a scope dropdown with **User** and **Workspaces**, and chips for Plugins, MCPs, Skills, Subagents, Rules, Commands, and Hooks. The dropdown only filters the view.
 6. Select the **MCPs** chip. The list has the sections **Needs Attention**, **Connected**, **Not Started**, and **Disabled**. A new server can appear under **Disabled**.
 7. Select the row of `powerbi-modeling-mcp`. The dialog **Configure powerbi-modeling-mcp** opens. Its heading is **Choose which source configures this MCP server.** It lists the source, with the path of the file, and a toggle.
-8. Turn on the toggle, then select **Done**. The dialog also has a **Reload** button. The row then shows **Starts with your next agent**, under **Not Started**.
+8. If the toggle is off, turn it on. If the toggle is already on, do not change it. Select **Done**. The dialog also has a **Reload** button. The row then shows **Starts with your next agent**, under **Not Started**.
 9. Start a **New Agent**. Press `Ctrl+N`, or press `Ctrl+Shift+P` and select **New Agent**. Send this prompt:
 
    ```text
