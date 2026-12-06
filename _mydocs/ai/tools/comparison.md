@@ -2,7 +2,7 @@
 layout:      page
 title:       "AI hosts for Power BI Desktop: a comparison"
 menu_title:  "Comparison of the clients"
-description: "How ten AI clients install on Windows, how each one registers the Power BI Authoring MCP server, and which of them can run the Power BI report authoring skill."
+description: "How eleven AI clients install on Windows, how each one registers the Power BI Authoring MCP server, and which of them can run the Power BI report authoring skill."
 published:   true
 order:       /00
 modified:    2026-12-06
@@ -11,7 +11,7 @@ modified:    2026-12-06
 
 MCP stands for Model Context Protocol. The **Power BI Authoring MCP server** is the same npm package in every row of the tables below, `@microsoft/powerbi-modeling-mcp`, started with `npx` as a local process. What changes between the clients is how you declare it, how you approve what it does, and whether the client can also run the **Power BI report authoring skill**, which works on the report of a PBIP project. PBIP stands for Power BI Project.
 
-All ten clients support a local MCP server on Windows. **Node.js** is a requirement in every row, because the server is started with `npx`.
+All eleven clients support a local MCP server on Windows. **Node.js** is a requirement in every row, because the server is started with `npx`.
 
 ## At a glance
 
@@ -24,7 +24,8 @@ All ten clients support a local MCP server on Windows. **Node.js** is a requirem
 | <img src="images/vscode.png" alt="Visual Studio Code" width="18" height="18" class="naked nozoom nomargin"> | Visual Studio Code | free | yes | plugin |
 | <img src="images/github.svg" alt="GitHub" width="18" height="18" class="naked nozoom nomargin"> | GitHub Copilot CLI | free | yes | plugin |
 | <img src="images/antigravity.png" alt="Google Antigravity" width="18" height="18" class="naked nozoom nomargin"> | Google Antigravity | free | yes | manual |
-| <img src="images/grok.svg" alt="Grok" width="18" height="18" class="naked nozoom nomargin"> | Grok Build | paid | yes | plugin |
+| <img src="images/grok.svg" alt="Grok" width="18" height="18" class="naked nozoom nomargin"> | Grok Build | free | yes | plugin |
+| <img src="images/grok.svg" alt="Grok" width="18" height="18" class="naked nozoom nomargin"> | Grok Build desktop app | free | yes | manual |
 | <img src="images/kiro.svg" alt="Kiro" width="18" height="18" class="naked nozoom nomargin"> | Kiro | free | yes | manual |
 | <img src="images/qwen.png" alt="Qwen" width="18" height="18" class="naked nozoom nomargin"> | Qwen Code | paid | yes | manual |
 
@@ -41,11 +42,12 @@ All ten clients support a local MCP server on Windows. **Node.js** is a requirem
 | Claude Code Desktop | **yes**, identifier `9P6K58THS811` | download from claude.com, or `winget install -e --id Anthropic.Claude` | Claude, Pro or higher |
 | Claude Code | no | installer of Anthropic, `winget install Anthropic.ClaudeCode`, or `npm install -g @anthropic-ai/claude-code` | Claude, Pro or higher |
 | Google Antigravity | no | download from antigravity.google/download, or `winget install -e --id Google.Antigravity` | personal Google account, free with weekly rate limits |
-| Grok Build | no | `irm https://x.ai/cli/unified/install.ps1 \| iex` (unified CLI, version 2); `winget install xAI.GrokBuild` and `npm install -g @xai-official/grok` still install the earlier 1.x CLI | SpaceXSI, plan that includes Grok Build |
+| Grok Build | no | `irm https://x.ai/cli/unified/install.ps1 \| iex` (unified CLI, version 2); `winget install xAI.GrokBuild` and `npm install -g @xai-official/grok` still install the earlier 1.x CLI | Grok Build account, free plan included, or SpaceXSI API key with credits |
+| Grok Build desktop app | no | download from cursor.com/download, or `winget install --id Anysphere.Cursor --exact --scope user` | Grok Build account, free plan included |
 | Kiro | no | download from kiro.dev, or `winget install -e --id Amazon.Kiro` | GitHub, Google, or AWS, free plan included |
 | Qwen Code | no | installer of the project, or `npm install -g @qwen-code/qwen-code@latest` | Qwen Plus or Pro subscription, or paid key of a supported provider |
 
-Three of the ten are published in the Microsoft Store. Eight of them are on WinGet, and five are npm packages, so a machine without administrator rights installs most of them in the user profile.
+Three of the eleven are published in the Microsoft Store. Nine of them are on WinGet, and five are npm packages, so a machine without administrator rights installs most of them in the user profile.
 
 ## Registration of the MCP server
 
@@ -59,6 +61,7 @@ Three of the ten are published in the Microsoft Store. Eight of them are on WinG
 | Claude Code | `claude mcp add` | `%USERPROFILE%\.claude.json` | JSON |
 | Google Antigravity | the MCP Servers panel | `%USERPROFILE%\.gemini\config\mcp_config.json` | JSON |
 | Grok Build | `grok mcp add` | `%USERPROFILE%\.grok\config.toml` | TOML |
+| Grok Build desktop app | the file `mcp.json` | `%USERPROFILE%\.cursor\mcp.json` | JSON |
 | Kiro | the MCP Servers panel | `%USERPROFILE%\.kiro\settings\mcp.json` | JSON |
 | Qwen Code | `qwen mcp add` | `%USERPROFILE%\.qwen\settings.json` | JSON |
 
@@ -79,6 +82,7 @@ The report layer requires the **powerbi-authoring** plugin, published by Microso
 | Claude Code | `/plugin marketplace add` and `/plugin install` | yes |
 | Claude Code Desktop | the marketplace declared in the settings, then the plugin panel | partially |
 | Grok Build | the marketplace of Claude Code, read without any setting | no |
+| Grok Build desktop app | copy in `.agents\skills` | no |
 | ChatGPT desktop app | **Add a marketplace** in Plugins, then **+** next to **powerbi-authoring**; the plugin also installs the MCP server | no |
 | Codex CLI | `codex plugin marketplace add` and `codex plugin add` | no |
 | Google Antigravity | copy in `.gemini\config\skills`, or in `.agents\skills` | no |
@@ -96,7 +100,7 @@ npm install -g @microsoft/powerbi-report-authoring-cli@latest @microsoft/powerbi
 ## How to choose
 
 - **The shortest path to the report layer** is GitHub Copilot CLI, Claude Code, or Codex CLI, because the plugin installs with two commands. Microsoft documents the first two. The ChatGPT desktop app adds the marketplace and installs **powerbi-authoring** from **Plugins**, and the plugin also installs the MCP server.
-- **The shortest path to the semantic model only** is any of the ten. The prompt that connects to Power BI Desktop is the same everywhere.
+- **The shortest path to the semantic model only** is any of the eleven. The prompt that connects to Power BI Desktop is the same everywhere.
 - **On a managed machine without administrator rights**, prefer a client that installs in the user profile: the npm packages, the installers of Anthropic, OpenAI, and SpaceXSI, and the Microsoft Store version of the ChatGPT desktop app.
 - **If you already use Claude Code**, Grok Build reuses its configuration, including the marketplaces and the MCP servers.
 - **If you want to see the state of the connection**, Google Antigravity, Kiro, and the Claude desktop application show it in a panel, the command-line clients show it with a command.
@@ -121,6 +125,7 @@ npm install -g @microsoft/powerbi-report-authoring-cli@latest @microsoft/powerbi
 - [MCP servers in Claude Code](https://code.claude.com/docs/en/mcp): the scopes and the JSON schema.
 - [MCP in Google Antigravity](https://antigravity.google/docs/mcp/): the configuration files, the JSON schema, and every property.
 - [MCP servers in Grok Build](https://docs.grok.com/build/features/mcp-servers): the TOML configuration and the compatibility with Claude Code.
+- [MCP in the Grok Build desktop app](https://docs.grok.com/build/agents-window/mcp): the file `mcp.json`, its locations, and the approval of a tool.
 - [MCP configuration in Kiro](https://kiro.dev/docs/mcp/configuration/): the two files and every property.
 - [MCP servers in Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/): the JSON schema and the approval of a project server.
 

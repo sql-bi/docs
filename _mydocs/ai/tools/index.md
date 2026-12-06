@@ -6,9 +6,9 @@ description: "The AI clients that connect to Power BI Desktop through the Power 
 published:   true
 order:       /10
 next_reading: false
-modified:    2026-09-13
+modified:    2026-12-06
 ---
-Ten clients from eight vendors can read and modify a semantic model while **Power BI Desktop** is open, and all of them do it through the same component: the **Power BI Authoring MCP server**, published by Microsoft as the npm package `@microsoft/powerbi-modeling-mcp` and started as a local process.
+Eleven clients from eight vendors can read and modify a semantic model while **Power BI Desktop** is open, and all of them do it through the same component: the **Power BI Authoring MCP server**, published by Microsoft as the npm package `@microsoft/powerbi-modeling-mcp` and started as a local process.
 
 What changes between one client and another is the installation, the account it requires, the way the MCP server is declared, and the way each one asks for approval before it writes. Some of them also run the **Power BI report authoring skill**, which works on the report of a PBIP project.
 
@@ -30,7 +30,7 @@ This page collects the comparison that helps you pick one, and a self-contained 
 | <img src="images/microsoft-copilot.svg" alt="Microsoft Copilot" width="32" class="naked nozoom"> | Microsoft | [Microsoft Copilot](microsoft-copilot.md) (*no setup guide yet) |
 | <img src="images/github.svg" alt="GitHub" width="32" class="naked nozoom"> | GitHub | [GitHub Copilot CLI](github-copilot-cli.md) |
 | <img src="images/antigravity.png" alt="Google Antigravity" width="32" class="naked nozoom"> | Google | [Google Antigravity](antigravity.md) |
-| <img src="images/grok.svg" alt="Grok" width="32" class="naked nozoom"> | SpaceXSI | [Grok Build](grok-build.md) |
+| <img src="images/grok.svg" alt="Grok" width="32" class="naked nozoom"> | SpaceXSI | [Grok Build desktop app](grok-build-desktop.md)<br>[Grok Build](grok-build.md) |
 | <img src="images/kiro.svg" alt="Kiro" width="32" class="naked nozoom"> | AWS | [Kiro](kiro.md) |
 | <img src="images/qwen.png" alt="Qwen" width="32" class="naked nozoom"> | Alibaba | [Qwen Code](qwen-code.md) |
 
