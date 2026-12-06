@@ -160,17 +160,19 @@ The title bar shows **ContosoDemo10k**. You use that name in step 6.
 
 1. Start **Grok Build** from the Start menu. The app opens in the Agents Window. There is no command to open that view.
 2. Sign in when the app asks. The browser opens, you authenticate, and the control returns to the app.
-3. Set the approval mode. Open **Settings > Agents > Approvals & Execution** and select **Allowlist**. Leave the MCP allowlist empty. <!-- VERIFY on VM: the exact path and label. One page of the documentation writes Settings > Agents > Execution and Approvals. Also write the mode that a new installation shows, and whether Allowlist is available on the Free plan. -->
+3. Set the approval mode. Open **Settings > Agents**. The page has an **Approvals** section. Leave its toggles as they are.
+
+4. In **Auto-Run > Mode**, read the text **How agents run commands and tools.** The options are **Use Allowlist**, **Auto-Review**, and **Run Everything**. A new installation shows **Auto-Review**. Select **Use Allowlist**.
 
 You do not open `C:\Demo` in this step. The MCP server of step 5 is registered for the user, and it starts regardless of the folder. You use `C:\Demo` later, as the folder of the sample and of the Power BI project.
 
-The mode controls when the agent asks before it runs a tool. The app has three modes:
+The mode controls when the agent asks before it runs a tool:
 
-- **Auto-review**: the calls in the allowlist run at once, and a classifier reviews every other call. The classifier can approve a call without you reading it.
-- **Allowlist**: only the calls in your allowlist run without a question. Every other call, MCP tools included, asks you first.
-- **Run Everything**: every call runs without a question.
+- **Auto-Review** is the default. The reviewer of the app can run MCP tools without asking, including write operations on the model.
+- **Use Allowlist** asks you before every MCP tool and before every command that is not in the allowlist. Keep this mode for this setup, so that every call to the MCP server is visible.
+- **Run Everything** runs every call without a question, MCP tools included. Do not select it.
 
-Keep **Allowlist** for this setup, so that every call to the MCP server is visible. The documentation says that these modes are guardrails and not a security boundary.
+On Windows, the label **Sandbox Unavailable** can appear next to the **Mode** dropdown. That is expected. The documentation says that these modes are guardrails and not a security boundary.
 
 ## Step 5: register the Power BI Authoring MCP server
 
@@ -235,7 +237,7 @@ In the agent of step 5, or in a **New Agent** (`Ctrl+N`), send this prompt:
 Connect to 'ContosoDemo10k' in Power BI Desktop
 ```
 
-The answer reports the model name and an active connection. In **Allowlist** mode, the first call to the MCP server raises an approval prompt in the chat. Select the arrow next to the name of the tool to see its arguments. Read it: it is the only checkpoint before a change. <!-- VERIFY on VM: the exact words and buttons of the approval prompt for an MCP tool (for example Run, Allow, Reject). Write them in this paragraph. -->
+The answer reports the model name and an active connection. With **Use Allowlist**, the first call to the MCP server shows an inline card in the chat. The card reads **Running** followed by the name of the tool and **in powerbi-modeling-mcp**, for example **Running measure_operations in powerbi-modeling-mcp**. The tool name varies. The card shows the JSON request, and the buttons **Skip**, **Always Run**, and **Run**. Review the request, then select **Run**. Do not select **Always Run** for write operations, because it stops future prompts for that tool.
 
 {% include ai/mcp-eula-connect-note.md %}
 
@@ -267,11 +269,8 @@ The session started in read-only mode, so the next prompt would fail. Remove the
    ```
 
 3. Save the file and close Notepad.
-4. Select **Customize**, then the **MCPs** chip, then the row of `powerbi-modeling-mcp`.
-5. Select **Reload**, then **Done**.
-6. Start a **New Agent** (`Ctrl+N`) and connect again, as in step 6.
 
-<!-- VERIFY on VM: that Reload, then Done, then a New Agent, picks up the file without `--readonly`. Also test that the write prompt below fails before the edit and works after it. -->
+The server restarts by itself. The connection to Power BI Desktop drops for a moment, then it reconnects. You do not select **Reload**, and you do not start a new agent.
 
 Then send this prompt:
 
@@ -279,7 +278,7 @@ Then send this prompt:
 Create a measure that returns the Sales Amount of the previous year using the same format of the original measure.
 ```
 
-The measure appears in Power BI Desktop without a refresh. Each write operation raises an approval prompt. The same approach applies to bulk operations, like format strings and display folders on hundreds of objects in a single request.
+The measure appears in Power BI Desktop without a refresh. Each write operation shows the same approval card as in step 6. Review the request, then select **Run**. Do not select **Always Run**, because it stops future prompts for that tool. The same approach applies to bulk operations, like format strings and display folders on hundreds of objects in a single request.
 
 ## Step 9: prepare Power BI Desktop for the report layer
 
@@ -376,17 +375,16 @@ The MCP server manages the semantic model folder. The authoring skill reads and 
 
 ## Step 13: create a report page
 
-A report page is not a single operation. The skill writes the JSON files of the report, runs `powerbi-report-author` to validate them, and calls the Power BI Desktop Bridge to reload the project and to capture a screenshot, and it repeats the sequence at every iteration. In **Allowlist** mode every terminal command asks for approval, so one page costs a dozen of them.
+A report page is not a single operation. The skill writes the JSON files of the report, runs `powerbi-report-author` to validate them, and calls the Power BI Desktop Bridge to reload the project and to capture a screenshot, and it repeats the sequence at every iteration. With **Use Allowlist**, every terminal command asks for approval, so one page costs a dozen of them.
 
-To remove the approval of these two commands, create the file `%USERPROFILE%\.cursor\permissions.json` with this content. The two entries are the names of the commands that the npm packages of step 11 install:
+Add the two commands of step 11 to the allowlist, so that those commands can run without a prompt:
 
-```json
-{
-  "terminalAllowlist": ["powerbi-report-author", "powerbi-desktop"]
-}
-```
+1. Open **Settings > Agents**.
+2. Under **Allowlists > Allowlist Configurations**, select **Show**.
+3. The **Commands** list appears, with the text **Commands that run without asking**, and the field **Add commands...**.
+4. Type `powerbi-report-author` in **Add commands...**. Then type `powerbi-desktop`.
 
-Close the Grok Build windows and start the app again. Approve the other commands when the agent asks. Do not select **Run Everything**. It removes every approval at once, the approvals of the MCP tools included, and this step does not need that. The tools of the MCP server stay in **Allowlist** and keep asking. <!-- VERIFY on VM: that a file %USERPROFILE%\.cursor\permissions.json with terminalAllowlist is read by the Agents Window; that the entries are prefixes without a colon (the reference shows git and npm:install* as examples); that the commands then run without a prompt; and whether the Bridge command is powerbi-desktop. If the Settings page shows the allowlist as read-only, that confirms the file is active. Note that the file replaces the allowlist of the Settings page. -->
+The field also shows suggestion chips and an **Add 38 Suggestions** button. Do not add those suggestions. Leave **Auto-Run > Mode** on **Use Allowlist**. Do not select **Run Everything**: it would also remove the prompts of the MCP tools. Approve the other commands when the agent asks. <!-- VERIFY on VM: that a prefix entry such as powerbi-report-author covers the CLI subcommands, for example `powerbi-report-author validate ...`, and that powerbi-desktop covers the Bridge command. -->
 
 Then send this prompt:
 
@@ -489,7 +487,7 @@ An administrator enabled the network controls of the MCP servers. The sandbox is
 If you also created `.cursor\mcp.json` in a project folder, that entry uses the same name, and the project wins. The terminal client of Grok Build also reads `.cursor\mcp.json`, and the same name in its own `config.toml` wins over it. Keep one definition of `powerbi-modeling-mcp`, and remove the other from **Customize > MCPs** or from the file.
 
 **The agent runs the write operation and nobody asked.**
-The approval mode is **Auto-review** or **Run Everything**. Select **Allowlist** in **Settings > Agents > Approvals & Execution**, and remove the Power BI tools from the MCP allowlist.
+**Auto-Run > Mode** is **Auto-Review**, which is the default, or **Run Everything**. Open **Settings > Agents** and select **Use Allowlist**. If you selected **Always Run** on a previous card, the app also stops asking for that tool.
 
 **A skill does not appear.**
 The name of the folder must match the `name` written in the `SKILL.md` file, in lowercase, with digits and hyphens only. Verify that the folder is `%USERPROFILE%\.agents\skills\powerbi-report-cli`, not a folder inside another folder. Restart the app after the copy.
@@ -527,14 +525,14 @@ Install Node.js, install the Grok Build desktop app, declare the **Power BI Auth
 
 These are the rules we suggest applying:
 
-- Use the **Allowlist** mode and keep the MCP allowlist empty, so that every call of a tool is visible.
+- Select **Use Allowlist** in **Auto-Run > Mode**. **Auto-Review** is the default, and it can run write operations on the model without asking.
 - Look at **Customize > MCPs** when a server does not connect. Check the sections **Disabled** and **Not Started**.
 - Declare the server in the file of the user, so that it starts regardless of the folder you open.
-- After you edit `mcp.json`, select the server row, select **Reload**, then **Done**, and start a **New Agent**.
+- After you edit `mcp.json`, wait for the server to restart by itself. You do not select **Reload**, and you do not start a new agent.
 - Register the server by its package name, instead of asking the agent to find it.
 - Verify the connection with a read-only prompt before any change.
 - Keep a backup of the model, or work on a PBIP project under source control.
-- Read the approval prompts.
+- Read the approval cards and select **Run**. Do not select **Always Run** for write operations.
 - Use `--readonly` for the first session on a model that matters.
 - Do not write the connection port in a script.
 - For the report layer, open the folder of the PBIP project in the app, use PBIP with PBIR, and save in Power BI Desktop before the agent iterates.
@@ -545,8 +543,8 @@ These are the rules we suggest applying:
 - [Agents Window](https://docs.grok.com/build/agents-window/agent/agents-window): how to open the Agents Window and how to return to the editor.
 - [Model context protocol (MCP)](https://docs.grok.com/build/agents-window/mcp): the file `mcp.json`, its locations, the schema, and the approval of a tool.
 - [MCP integrations](https://docs.grok.com/build/agents-window/help/customization/mcp): the **Customize** page, the manual installation, and the troubleshooting.
-- [Run modes](https://docs.grok.com/build/agents-window/agent/security/run-modes): Auto-review, Allowlist, and Run Everything.
-- [permissions.json reference](https://docs.grok.com/build/agents-window/reference/permissions): the allowlists of terminal commands and of MCP tools.
+- [Run modes](https://docs.grok.com/build/agents-window/agent/security/run-modes): Auto-Review, Use Allowlist, and Run Everything.
+- [permissions.json reference](https://docs.grok.com/build/agents-window/reference/permissions): the file format of the allowlists, if you configure them outside the Settings page.
 - [Agent skills](https://docs.grok.com/build/agents-window/skills): the `SKILL.md` format and the folders of the skills.
 - [Plugins](https://docs.grok.com/build/agents-window/plugins): the marketplace and the installation of plugins.
 - [Customize Grok Build](https://docs.grok.com/build/agents-window/customize-cursor): the files that each surface reads from your home folder.
