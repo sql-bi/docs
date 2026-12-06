@@ -24,7 +24,7 @@ All eleven clients support a local MCP server on Windows. **Node.js** is a requi
 | <img src="images/vscode.png" alt="Visual Studio Code" width="18" height="18" class="naked nozoom nomargin"> | Visual Studio Code | free | yes | plugin |
 | <img src="images/github.svg" alt="GitHub" width="18" height="18" class="naked nozoom nomargin"> | GitHub Copilot CLI | free | yes | plugin |
 | <img src="images/antigravity.png" alt="Google Antigravity" width="18" height="18" class="naked nozoom nomargin"> | Google Antigravity | free | yes | manual |
-| <img src="images/grok.svg" alt="Grok" width="18" height="18" class="naked nozoom nomargin"> | Grok Build | paid | yes | plugin |
+| <img src="images/grok.svg" alt="Grok" width="18" height="18" class="naked nozoom nomargin"> | Grok Build | free | yes | plugin |
 | <img src="images/grok.svg" alt="Grok" width="18" height="18" class="naked nozoom nomargin"> | Grok Build desktop app | free | yes | manual |
 | <img src="images/kiro.svg" alt="Kiro" width="18" height="18" class="naked nozoom nomargin"> | Kiro | free | yes | manual |
 | <img src="images/qwen.png" alt="Qwen" width="18" height="18" class="naked nozoom nomargin"> | Qwen Code | paid | yes | manual |
@@ -42,7 +42,7 @@ All eleven clients support a local MCP server on Windows. **Node.js** is a requi
 | Claude Code Desktop | **yes**, identifier `9P6K58THS811` | download from claude.com, or `winget install -e --id Anthropic.Claude` | Claude, Pro or higher |
 | Claude Code | no | installer of Anthropic, `winget install Anthropic.ClaudeCode`, or `npm install -g @anthropic-ai/claude-code` | Claude, Pro or higher |
 | Google Antigravity | no | download from antigravity.google/download, or `winget install -e --id Google.Antigravity` | personal Google account, free with weekly rate limits |
-| Grok Build | no | `irm https://x.ai/cli/unified/install.ps1 \| iex` (unified CLI, version 2); `winget install xAI.GrokBuild` and `npm install -g @xai-official/grok` still install the earlier 1.x CLI | SpaceXSI, plan that includes Grok Build |
+| Grok Build | no | `irm https://x.ai/cli/unified/install.ps1 \| iex` (unified CLI, version 2); `winget install xAI.GrokBuild` and `npm install -g @xai-official/grok` still install the earlier 1.x CLI | Grok Build account, free plan included, or SpaceXSI API key with credits |
 | Grok Build desktop app | no | download from cursor.com/download, or `winget install --id Anysphere.Cursor --exact --scope user` | Grok Build account, free plan included |
 | Kiro | no | download from kiro.dev, or `winget install -e --id Amazon.Kiro` | GitHub, Google, or AWS, free plan included |
 | Qwen Code | no | installer of the project, or `npm install -g @qwen-code/qwen-code@latest` | Qwen Plus or Pro subscription, or paid key of a supported provider |

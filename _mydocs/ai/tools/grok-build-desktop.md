@@ -22,7 +22,7 @@ One clarification on the name. **Grok Build** is a family of products from Space
 - **Power BI Desktop**, installed.
 - **[Node.js](https://nodejs.org/en/download) 22 or later**. The Power BI Authoring MCP server is started with `npx`, which is part of Node.js. The desktop app does not need it for itself. A new machine does not have it, so step 1 installs it.
 - **Windows 10 or later**, on an x64 or an ARM64 processor.
-- A **Grok Build account**. You sign in the first time you open the app. The [plans page](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing) lists a Free plan with limited usage, and paid plans of The X Subscription.
+- A **Grok Build account**. You sign in the first time you open the app. The [plans page](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing) lists a Free plan with limited usage, and paid plans that start with Plus.
 - **[Git for Windows](https://git-scm.com/downloads/win)**. The repository of the skills is downloaded with `git`, and Windows does not include it. Step 11 installs it.
 - **Acceptance of the [license terms](https://go.microsoft.com/fwlink/?LinkId=2381247) of the Power BI Authoring MCP server**, once. Version 1.0 and later require it. The registration snippet of this guide accepts them with the `--accepteula` argument.
 - **Write permission** on any semantic model you modify. The MCP server follows the same rules as the Power BI external tools.
