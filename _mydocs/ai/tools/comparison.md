@@ -43,7 +43,7 @@ All eleven clients support a local MCP server on Windows. **Node.js** is a requi
 | Claude Code | no | installer of Anthropic, `winget install Anthropic.ClaudeCode`, or `npm install -g @anthropic-ai/claude-code` | Claude, Pro or higher |
 | Google Antigravity | no | download from antigravity.google/download, or `winget install -e --id Google.Antigravity` | personal Google account, free with weekly rate limits |
 | Grok Build | no | `irm https://x.ai/cli/unified/install.ps1 \| iex` (unified CLI, version 2); `winget install xAI.GrokBuild` and `npm install -g @xai-official/grok` still install the earlier 1.x CLI | SpaceXSI, plan that includes Grok Build |
-| Grok Build desktop app | no | download from cursor.com/download, or `winget install --id Anysphere.Cursor` | Grok Build account, free plan included |
+| Grok Build desktop app | no | download from cursor.com/download, or `winget install --id Anysphere.Cursor --exact --scope user` | Grok Build account, free plan included |
 | Kiro | no | download from kiro.dev, or `winget install -e --id Amazon.Kiro` | GitHub, Google, or AWS, free plan included |
 | Qwen Code | no | installer of the project, or `npm install -g @qwen-code/qwen-code@latest` | Qwen Plus or Pro subscription, or paid key of a supported provider |
 

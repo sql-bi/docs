@@ -22,7 +22,7 @@ One clarification on the name. **Grok Build** is a family of products from Space
 - **Power BI Desktop**, installed.
 - **[Node.js](https://nodejs.org/en/download) 22 or later**. The Power BI Authoring MCP server is started with `npx`, which is part of Node.js. The desktop app does not need it for itself. A new machine does not have it, so step 1 installs it.
 - **Windows 10 or later**, on an x64 or an ARM64 processor.
-- A **Grok Build account**. You sign in the first time you open the app. The Free plan has limited usage, and the paid plans of The X Subscription add more. The documentation does not list MCP servers as a paid feature. Check the [plans page](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing) before you start. <!-- VERIFY on VM: a Free account can run the whole sample session (MCP tool calls and the report skill) without hitting a usage limit. -->
+- A **Grok Build account**. You sign in the first time you open the app. The [plans page](https://docs.grok.com/build/agents-window/help/account-and-billing/pricing) lists a Free plan with limited usage, and paid plans of The X Subscription.
 - **[Git for Windows](https://git-scm.com/downloads/win)**. The repository of the skills is downloaded with `git`, and Windows does not include it. Step 11 installs it.
 - **Acceptance of the [license terms](https://go.microsoft.com/fwlink/?LinkId=2381247) of the Power BI Authoring MCP server**, once. Version 1.0 and later require it. The registration snippet of this guide accepts them with the `--accepteula` argument.
 - **Write permission** on any semantic model you modify. The MCP server follows the same rules as the Power BI external tools.
@@ -130,7 +130,7 @@ There is no Microsoft Store version documented by SpaceXSI. The installation cha
 <!-- options -->
 Choose one of the two methods.
 
-**Option 1: the download page.** Open [cursor.com/download](https://cursor.com/download). The page still shows the previous name. In the Windows column, download **Windows (x64) (User)**, or the ARM64 version on a processor of that type. Run the installer. The User installer does not require administrator rights. <!-- VERIFY on VM: the labels of the Windows downloads on cursor.com/download, and that the installer shows the Grok Build name. -->
+**Option 1: the download page.** Open [cursor.com/download](https://cursor.com/download). Download the installer for Windows, and run it. The documentation of SpaceXSI links this page. Windows 10 or later is required.
 
 **Option 2: WinGet.** In the **command prompt**:
 
@@ -139,9 +139,7 @@ winget install --id Anysphere.Cursor --exact --scope user
 ```
 <!-- /options -->
 
-<!-- VERIFY on VM: the WinGet package Anysphere.Cursor installs the Grok Build desktop app. It is not in the documentation of SpaceXSI, which links only the download page. -->
-
-The documentation of SpaceXSI describes only the download page. When the two channels offer different versions, the download page is the documented method.
+WinGet installs the same application. The documentation of SpaceXSI links only the download page. When the two channels offer different versions, the download page is the documented method.
 
 If Cursor is already installed, the installer updates it in place. The settings and the folder `%USERPROFILE%\.cursor` stay as they are, and that folder can already contain other MCP servers. Step 5 does not change them.
 
@@ -167,7 +165,7 @@ The default of **Auto-Run > Mode** is **Auto-Review**. With Auto-Review, the rev
 
 There is no extension to install. The server is an npm package, and the app starts it on demand.
 
-**We use the file of the user**, `%USERPROFILE%\.cursor\mcp.json`. The folder is still called `.cursor`, because the app kept the configuration model of its previous name. The registration does not depend on the folder of the project. The app also reads `.cursor\mcp.json` in a project folder. We do not use that file here: opening the folder of the sample did not start a server declared only there. The agent that uses the server must still run locally, as in item 9.
+**We use the file of the user**, `%USERPROFILE%\.cursor\mcp.json`. The folder is still called `.cursor`, because the app kept the configuration model of its previous name. The registration does not depend on the folder of the project. The app also reads `.cursor\mcp.json` in a project folder. We do not use that file here: opening the folder of the sample did not start a server declared only there. The agent that uses the server must still run locally, as in item 9 of this step.
 
 1. Create the folder, in the **command prompt**. If the folder exists, the command reports an error, and you can ignore it:
 
@@ -324,7 +322,7 @@ npm install -g @microsoft/powerbi-report-authoring-cli@latest @microsoft/powerbi
 
 The skill is part of the **powerbi-authoring** plugin of the [skills-for-fabric](https://github.com/microsoft/skills-for-fabric) repository, published by Microsoft. The plugin contains two skills: `semantic-model-authoring`, for the semantic model, and `powerbi-report-cli`, for the report. Since version 0.3.17 of the marketplace, `powerbi-report-cli` replaces the four separate report skills (planning, design, authoring, and management). It selects the correct mode from your request.
 
-**The desktop app is not named in the compatibility list of Microsoft.** The app installs plugins from its own marketplace, and the documentation of SpaceXSI says that a repository needs a `.cursor-plugin/marketplace.json` file to be imported there. The repository of Microsoft has no such file: it publishes the formats of Claude Code and of GitHub Copilot. The skills use the open `SKILL.md` format, so the installation is manual.
+**The desktop app is not named in the compatibility list of Microsoft.** The skills use the open `SKILL.md` format, so the installation is manual.
 
 Clone the repository, in the **command prompt**:
 
@@ -345,7 +343,7 @@ Please, verify the folder names in the repository before you copy, because the l
 <video src="videos/AIsetup-skill-repo-clone.mp4" 
  autoplay loop muted width="500"></video>
  
-Select **Customize** in the sidebar, then the **Skills** chip: the list shows `semantic-model-authoring` and `powerbi-report-cli`. You can also type `/` in a New Agent and search for the name of a skill. If the skills do not appear, start a **New Agent**, or close the app and start it again. <!-- VERIFY on VM: that both skills appear in Customize > Skills and in the / menu after the copy, and whether a New Agent or a restart is needed. Check also that the Skills list shows no error for the references folders. -->
+Select **Customize** in the sidebar, then the **Skills** chip: the list shows `semantic-model-authoring` and `powerbi-report-cli`. You can also type `/` in the chat and search for the name of a skill.
 
 This combination is not documented by Microsoft or by SpaceXSI, and it can stop working with any update of the repository. Treat it as a manual installation and verify the result on the sample before you use it on a model that matters.
 
@@ -432,8 +430,6 @@ On a model that matters, run the first session with **`--readonly`**, as in step
 ```
 
 The `npx` command is a `.cmd` script on Windows, and a process that starts it without a shell can fail to find it.
-
-**The plugin marketplace.** The app has a marketplace for plugins, in **Customize**. The documentation describes the import of a GitHub repository there, and it requires a `.cursor-plugin/marketplace.json` file. The repository `microsoft/skills-for-fabric` does not have it, so we do not use this path. The terminal client of Grok Build reads marketplaces in the format of Claude Code, and [its article](grok-build.md) uses that. <!-- VERIFY on VM (optional): in Customize, open the Plugins tab and look for an option to import a GitHub repository (the documentation calls it From GitHub Repository). Try microsoft/skills-for-fabric and write whether the app accepts it and lists powerbi-authoring. If it does, installing it brings a second copy of the MCP server (see Troubleshooting). -->
 
 {% include ai/mcp-eula-snippet-note.md %}
 
@@ -545,4 +541,4 @@ These are the rules we suggest applying:
 - [Power BI Desktop projects (PBIP)](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview): how to save a project and the folder structure.
 - [Power BI Desktop project report folder](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report): the PBIR format and the conversion from PBIR-Legacy.
 
-*The content of this article was verified in December 2026 against the documentation of SpaceXSI, with the `@microsoft/powerbi-modeling-mcp` package installed from npm with the `@latest` tag. Command names, menu labels, preview settings, and plan boundaries change over time, so the linked documentation is the authority.*
+*The content of this article was verified in December 2026 on Windows, with the `@microsoft/powerbi-modeling-mcp` package installed from npm with the `@latest` tag. Command names, preview settings, and plan boundaries change over time, so the linked documentation is the authority.*
