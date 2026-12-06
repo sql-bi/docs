@@ -5,7 +5,7 @@ menu_title:  "Grok Build"
 description: "How to configure Grok Build, the Power BI Authoring MCP server, and the Power BI report authoring skill to modify a semantic model and a report with an AI agent."
 published:   true
 order:       /60
-modified:    2026-09-08
+modified:    2026-12-06
 ---
 *This article describes how to configure Grok Build so that an AI agent can read and modify a Power BI semantic model open in Power BI Desktop, and the report of a Power BI project.*
 
@@ -130,8 +130,10 @@ Choose one of the three methods.
 **Option 1: the installer of SpaceXSI.** In **PowerShell**:
 
 ```text
-irm https://x.ai/cli/install.ps1 | iex
+irm https://x.ai/cli/unified/install.ps1 | iex
 ```
+
+This command installs the unified Grok Build CLI, version 2. After the installation, `grok update` keeps this build current.
 
 **Option 2: WinGet.** In the **command prompt**:
 
@@ -150,11 +152,15 @@ There is no Microsoft Store version of Grok Build. The Store contains other appl
 
 The WinGet package is a portable installation, so the command is available only in a command prompt opened after the installation.
 
+WinGet and npm currently install the earlier 1.x CLI. Use option 1 to install version 2. If you already have an earlier `grok`, run the same installer, or `grok update --channel unified`.
+
 Verify the installation, in the **command prompt**:
 
 ```text
 grok --version
 ```
+
+The version number starts with `2.` when the unified CLI is installed.
 
 ## Step 3: open the sample model
 
@@ -449,6 +455,9 @@ args = ["--start", "--accepteula"]
 **The `grok` command is not found.**
 Open a new terminal, so that it reads the updated path. The WinGet package is portable, and the path is set at the installation.
 
+**The version number starts with `1.`.**
+WinGet and npm still install the earlier CLI. Run the installer of option 1, or `grok update --channel unified`. Then run `grok --version` again.
+
 **The client does not start and reports a missing library.**
 Install the Microsoft Visual C++ 2015 Redistributable or later.
 
@@ -508,6 +517,7 @@ These are the rules we suggest applying:
 ## References
 
 - [Grok Build](https://docs.grok.com/build/overview): the installation methods and the sign-in process.
+- [The new Grok Build CLI](https://docs.grok.com/build/whats-new): the unified installer and how to recognize version 2.
 - [MCP servers](https://docs.grok.com/build/features/mcp-servers): the `grok mcp add` command and the TOML configuration.
 - [Settings](https://docs.grok.com/build/settings): the position of `config.toml` on Windows.
 - [Permissions](https://docs.grok.com/build/features/permissions): the three modes and the rules.
@@ -526,4 +536,4 @@ These are the rules we suggest applying:
 - [Power BI Desktop projects (PBIP)](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview): how to save a project and the folder structure.
 - [Power BI Desktop project report folder](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report): the PBIR format and the conversion from PBIR-Legacy.
 
-*The content of this article was verified in September 2026, with the `@microsoft/powerbi-modeling-mcp` package installed from npm with the `@latest` tag. Command names, preview settings, and plan boundaries change over time, so the linked documentation is the authority.*
+*The content of this article was verified in September 2026, with the `@microsoft/powerbi-modeling-mcp` package installed from npm with the `@latest` tag. The installation command was verified in December 2026, with Grok Build 2.0.13. Command names, preview settings, and plan boundaries change over time, so the linked documentation is the authority.*

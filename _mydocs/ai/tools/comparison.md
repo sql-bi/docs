@@ -5,7 +5,7 @@ menu_title:  "Comparison of the clients"
 description: "How ten AI clients install on Windows, how each one registers the Power BI Authoring MCP server, and which of them can run the Power BI report authoring skill."
 published:   true
 order:       /00
-modified:    2026-11-18
+modified:    2026-12-06
 ---
 *This article compares the AI clients that connect to Power BI Desktop through the Power BI Authoring MCP server on Windows, to choose one before starting a setup.*
 
@@ -41,7 +41,7 @@ All ten clients support a local MCP server on Windows. **Node.js** is a requirem
 | Claude Code Desktop | **yes**, identifier `9P6K58THS811` | download from claude.com, or `winget install -e --id Anthropic.Claude` | Claude, Pro or higher |
 | Claude Code | no | installer of Anthropic, `winget install Anthropic.ClaudeCode`, or `npm install -g @anthropic-ai/claude-code` | Claude, Pro or higher |
 | Google Antigravity | no | download from antigravity.google/download, or `winget install -e --id Google.Antigravity` | personal Google account, free with weekly rate limits |
-| Grok Build | no | installer of SpaceXSI, `winget install xAI.GrokBuild`, or `npm install -g @xai-official/grok` | SpaceXSI, plan that includes Grok Build |
+| Grok Build | no | `irm https://x.ai/cli/unified/install.ps1 \| iex` (unified CLI, version 2); `winget install xAI.GrokBuild` and `npm install -g @xai-official/grok` still install the earlier 1.x CLI | SpaceXSI, plan that includes Grok Build |
 | Kiro | no | download from kiro.dev, or `winget install -e --id Amazon.Kiro` | GitHub, Google, or AWS, free plan included |
 | Qwen Code | no | installer of the project, or `npm install -g @qwen-code/qwen-code@latest` | Qwen Plus or Pro subscription, or paid key of a supported provider |
 
