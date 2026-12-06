@@ -156,29 +156,18 @@ The title bar shows **ContosoDemo10k**. You use that name in step 6.
 <video src="videos/AIsetup-CopyContosoDemo.mp4" 
  autoplay loop muted width="500"></video>
 
-## Step 4: open the app, sign in, and set the approvals
+## Step 4: open the app and sign in
 
 1. Start **Grok Build** from the Start menu. The app opens in the Agents Window. There is no command to open that view.
 2. Sign in when the app asks. The browser opens, you authenticate, and the control returns to the app.
-3. Set the approval mode. Open **Settings > Agents**. The page has an **Approvals** section. Leave its toggles as they are.
 
-4. In **Auto-Run > Mode**, read the text **How agents run commands and tools.** The options are **Use Allowlist**, **Auto-Review**, and **Run Everything**. A new installation shows **Auto-Review**. Select **Use Allowlist**.
-
-You do not open `C:\Demo` in this step. The MCP server of step 5 is registered for the user, and it starts regardless of the folder. You use `C:\Demo` later, as the folder of the sample and of the Power BI project.
-
-The mode controls when the agent asks before it runs a tool:
-
-- **Auto-Review** is the default. The reviewer of the app can run MCP tools without asking, including write operations on the model.
-- **Use Allowlist** asks you before every MCP tool and before every command that is not in the allowlist. Keep this mode for this setup, so that every call to the MCP server is visible.
-- **Run Everything** runs every call without a question, MCP tools included. Do not select it.
-
-On Windows, the label **Sandbox Unavailable** can appear next to the **Mode** dropdown. That is expected. The documentation says that these modes are guardrails and not a security boundary.
+The default of **Auto-Run > Mode** is **Auto-Review**. With Auto-Review, the reviewer of the app can run tool calls, including model changes, without asking. On a model you care about, open **Settings > Agents** and select **Use Allowlist**, which asks before every MCP call and every shell command. Do not select **Run Everything**. If a card with the buttons **Skip**, **Always Run**, and **Run** appears, review the request and select **Run**. Do not select **Always Run** for write operations. In **Use Allowlist**, you can add `powerbi-report-author` and `powerbi-desktop` under **Allowlists > Allowlist Configurations**, after you select **Show**, in the field **Add commands...**.
 
 ## Step 5: register the Power BI Authoring MCP server
 
 There is no extension to install. The server is an npm package, and the app starts it on demand.
 
-**We use the file of the user**, `%USERPROFILE%\.cursor\mcp.json`. The folder is still called `.cursor`, because the app kept the configuration model of its previous name. With this file, the server starts regardless of the folder you work in. The app also reads `.cursor\mcp.json` in a project folder. We do not use that file here: opening the folder of the sample did not start a server declared only there.
+**We use the file of the user**, `%USERPROFILE%\.cursor\mcp.json`. The folder is still called `.cursor`, because the app kept the configuration model of its previous name. The registration does not depend on the folder of the project. The app also reads `.cursor\mcp.json` in a project folder. We do not use that file here: opening the folder of the sample did not start a server declared only there. The agent that uses the server must still run locally, as in item 9.
 
 1. Create the folder, in the **command prompt**. If the folder exists, the command reports an error, and you can ignore it:
 
@@ -215,7 +204,7 @@ There is no extension to install. The server is an npm package, and the app star
 6. Select the **MCPs** chip. The list has the sections **Needs Attention**, **Connected**, **Not Started**, and **Disabled**. A new server can appear under **Disabled**.
 7. Select the row of `powerbi-modeling-mcp`. The dialog **Configure powerbi-modeling-mcp** opens. Its heading is **Choose which source configures this MCP server.** It lists the source, with the path of the file, and a toggle.
 8. If the toggle is off, turn it on. If the toggle is already on, do not change it. Select **Done**. The dialog also has a **Reload** button. The row then shows **Starts with your next agent**, under **Not Started**.
-9. Start a **New Agent**. Press `Ctrl+N`, or press `Ctrl+Shift+P` and select **New Agent**. Send this prompt:
+9. Start a **New Agent**. Press `Ctrl+N`, or press `Ctrl+Shift+P` and select **New Agent**. Then choose **File > Open Folder** and select `C:\Demo`. Use this order. The agent must run locally on `C:\Demo`, because a cloud session cannot use the local MCP server or reach Power BI Desktop. A **New Agent** with no folder open starts a cloud session. Then send this prompt:
 
    ```text
    List the tools of powerbi-modeling-mcp
@@ -231,13 +220,13 @@ The same page has a **New MCP Server** row, with the text **Add a Custom MCP Ser
 
 ## Step 6: connect to Power BI Desktop
 
-In the agent of step 5, or in a **New Agent** (`Ctrl+N`), send this prompt:
+Continue in the agent of step 5, which already has `C:\Demo` open. If you start a **New Agent** (`Ctrl+N`), then open `C:\Demo` with **File > Open Folder** before you send the prompt. The agent must run locally on `C:\Demo`. A cloud session cannot reach Power BI Desktop. Send this prompt:
 
 ```text
 Connect to 'ContosoDemo10k' in Power BI Desktop
 ```
 
-The answer reports the model name and an active connection. With **Use Allowlist**, the first call to the MCP server shows an inline card in the chat. The card reads **Running** followed by the name of the tool and **in powerbi-modeling-mcp**, for example **Running measure_operations in powerbi-modeling-mcp**. The tool name varies. The card shows the JSON request, and the buttons **Skip**, **Always Run**, and **Run**. Review the request, then select **Run**. Do not select **Always Run** for write operations, because it stops future prompts for that tool.
+The answer reports the model name and an active connection.
 
 {% include ai/mcp-eula-connect-note.md %}
 
@@ -278,7 +267,7 @@ Then send this prompt:
 Create a measure that returns the Sales Amount of the previous year using the same format of the original measure.
 ```
 
-The measure appears in Power BI Desktop without a refresh. Each write operation shows the same approval card as in step 6. Review the request, then select **Run**. Do not select **Always Run**, because it stops future prompts for that tool. The same approach applies to bulk operations, like format strings and display folders on hundreds of objects in a single request.
+The measure appears in Power BI Desktop without a refresh. The same approach applies to bulk operations, like format strings and display folders on hundreds of objects in a single request.
 
 ## Step 9: prepare Power BI Desktop for the report layer
 
@@ -365,7 +354,7 @@ Do not install the **powerbi-authoring** plugin from a marketplace in addition t
 
 ## Step 12: connect the agent to the project
 
-The files of the project are in `C:\Demo`. Open that folder in the app, so that the agent can read and write the report files. Choose **File > Open Folder** and select `C:\Demo`. The MCP server does not depend on this folder: it is already registered for the user. Then send this prompt:
+The files of the project are in `C:\Demo`. Start a **New Agent** (`Ctrl+N`). Then choose **File > Open Folder** and select `C:\Demo`. Use this order, so that the agent runs locally on the folder of the project. A cloud session cannot reach Power BI Desktop, and it cannot write the report files on your machine. The MCP server stays in the file of the user. Then send this prompt:
 
 ```text
 Open semantic model from PBIP folder 'C:\Demo\ContosoDemo10k.SemanticModel'
@@ -375,18 +364,9 @@ The MCP server manages the semantic model folder. The authoring skill reads and 
 
 ## Step 13: create a report page
 
-A report page is not a single operation. The skill writes the JSON files of the report, runs `powerbi-report-author` to validate them, and calls the Power BI Desktop Bridge to reload the project and to capture a screenshot, and it repeats the sequence at every iteration. With **Use Allowlist**, every terminal command asks for approval, so one page costs a dozen of them.
+A report page is not a single operation. The skill writes the JSON files of the report, runs `powerbi-report-author` to validate them, and calls the Power BI Desktop Bridge to reload the project and to capture a screenshot, and it repeats the sequence at every iteration.
 
-Add the two commands of step 11 to the allowlist, so that those commands can run without a prompt:
-
-1. Open **Settings > Agents**.
-2. Under **Allowlists > Allowlist Configurations**, select **Show**.
-3. The **Commands** list appears, with the text **Commands that run without asking**, and the field **Add commands...**.
-4. Type `powerbi-report-author` in **Add commands...**. Then type `powerbi-desktop`.
-
-The field also shows suggestion chips and an **Add 38 Suggestions** button. Do not add those suggestions. Leave **Auto-Run > Mode** on **Use Allowlist**. Do not select **Run Everything**: it would also remove the prompts of the MCP tools. Approve the other commands when the agent asks. <!-- VERIFY on VM: that a prefix entry such as powerbi-report-author covers the CLI subcommands, for example `powerbi-report-author validate ...`, and that powerbi-desktop covers the Bridge command. -->
-
-Then send this prompt:
+In the local agent of step 12, send this prompt:
 
 ```text
 Create a report page with a line chart showing Sales Amount by Quarter, and a card showing the Sales Amount of the last year that has data.
@@ -466,7 +446,7 @@ The `npx` command is a `.cmd` script on Windows, and a process that starts it wi
 - The local MCP server is **generally available**. The report authoring skill and the Power BI Desktop Bridge are newer, and their behavior and tools can still change.
 - The agent proposes and executes. The review is your responsibility.
 - The approval modes are guardrails, not a security boundary. The documentation of SpaceXSI says that the allowlist is best-effort.
-- The MCP server runs on your machine. The Cloud Agents of Grok Build run on servers of SpaceXSI and do not read `%USERPROFILE%\.cursor\mcp.json`, so they cannot reach Power BI Desktop. Use a local agent.
+- The MCP server runs on your machine. A **New Agent** with no folder open starts a cloud session, which cannot use the local MCP server or reach Power BI Desktop. Start a **New Agent**, then open the folder of the project, so that the agent runs locally.
 - The report authoring skill has no marketplace installation for this app. The manual path of step 11 is not covered by the documentation of Microsoft or of SpaceXSI.
 - The app is a recent renaming of an existing product. The names of the menus, the download page, and the WinGet package still carry the previous name in several places, and they can change.
 
@@ -475,7 +455,10 @@ The `npx` command is a `.cmd` script on Windows, and a process that starts it wi
 {% include ai/mcp-eula-troubleshooting.md %}
 
 **The MCP server does not appear, or it stays in Disabled or Not Started.**
-Open **Customize**, select the **MCPs** chip, and look in **Disabled** and **Not Started**. If the server is under **Disabled**, select the row, turn on the toggle in **Configure powerbi-modeling-mcp**, and select **Done**. If the row shows **Starts with your next agent**, start a **New Agent** (`Ctrl+N`) and send a message, for example `List the tools of powerbi-modeling-mcp`. The row then shows **Connected**. Verify that the file is `%USERPROFILE%\.cursor\mcp.json`, and that it has the name `mcp.json`, not `mcp.json.txt`.
+Open **Customize**, select the **MCPs** chip, and look in **Disabled** and **Not Started**. If the server is under **Disabled**, select the row, turn on the toggle in **Configure powerbi-modeling-mcp**, and select **Done**. If the row shows **Starts with your next agent**, start a **New Agent** (`Ctrl+N`), then open `C:\Demo` with **File > Open Folder**, and send a message, for example `List the tools of powerbi-modeling-mcp`. The row then shows **Connected**. Verify that the file is `%USERPROFILE%\.cursor\mcp.json`, and that it has the name `mcp.json`, not `mcp.json.txt`.
+
+**The agent does not see powerbi-modeling-mcp, or it cannot reach Power BI Desktop.**
+The agent runs in the cloud. A **New Agent** with no folder open starts a cloud session, which cannot use the local MCP server. Start a **New Agent** (`Ctrl+N`), then open `C:\Demo` with **File > Open Folder**.
 
 **The server does not start and the message contains `spawn npx ENOENT`.**
 Use the `cmd` form of the alternative installation methods, or the absolute path of the executable.
@@ -487,7 +470,7 @@ An administrator enabled the network controls of the MCP servers. The sandbox is
 If you also created `.cursor\mcp.json` in a project folder, that entry uses the same name, and the project wins. The terminal client of Grok Build also reads `.cursor\mcp.json`, and the same name in its own `config.toml` wins over it. Keep one definition of `powerbi-modeling-mcp`, and remove the other from **Customize > MCPs** or from the file.
 
 **The agent runs the write operation and nobody asked.**
-**Auto-Run > Mode** is **Auto-Review**, which is the default, or **Run Everything**. Open **Settings > Agents** and select **Use Allowlist**. If you selected **Always Run** on a previous card, the app also stops asking for that tool.
+This is the default **Auto-Review** mode. On a model you care about, open **Settings > Agents** and select **Use Allowlist**. Do not select **Run Everything**.
 
 **A skill does not appear.**
 The name of the folder must match the `name` written in the `SKILL.md` file, in lowercase, with digits and hyphens only. Verify that the folder is `%USERPROFILE%\.agents\skills\powerbi-report-cli`, not a folder inside another folder. Restart the app after the copy.
@@ -502,7 +485,7 @@ Git is not installed, or the command prompt was opened before the installation. 
 Verify that Node.js is installed and that `npx` runs. The first start downloads the package, so it takes longer than the following ones. Run `npx -y @microsoft/powerbi-modeling-mcp@latest --help` once in the **command prompt**, so that the package is already in the cache.
 
 **Cannot connect to Power BI Desktop.**
-The file must be open, and the name in the prompt must match the title bar: `ContosoDemo10k`, not `ContosoDemo10k.pbix`. After a restart of Power BI Desktop the port changes. Connect again.
+The file must be open, and the name in the prompt must match the title bar: `ContosoDemo10k`, not `ContosoDemo10k.pbix`. The agent must run locally on `C:\Demo`. After a restart of Power BI Desktop the port changes. Connect again.
 
 **The write operations are rejected.**
 You need write permission on the model, and the server must not run with `--readonly`. See step 8.
@@ -525,17 +508,17 @@ Install Node.js, install the Grok Build desktop app, declare the **Power BI Auth
 
 These are the rules we suggest applying:
 
-- Select **Use Allowlist** in **Auto-Run > Mode**. **Auto-Review** is the default, and it can run write operations on the model without asking.
+- Keep **Auto-Review**, which is the default. On a model you care about, select **Use Allowlist** in **Auto-Run > Mode**. Do not select **Run Everything**.
+- Start a **New Agent**, then open the folder of the project, so that the agent runs locally. A cloud session cannot reach Power BI Desktop.
 - Look at **Customize > MCPs** when a server does not connect. Check the sections **Disabled** and **Not Started**.
-- Declare the server in the file of the user, so that it starts regardless of the folder you open.
+- Declare the server in the file of the user.
 - After you edit `mcp.json`, wait for the server to restart by itself. You do not select **Reload**, and you do not start a new agent.
 - Register the server by its package name, instead of asking the agent to find it.
 - Verify the connection with a read-only prompt before any change.
 - Keep a backup of the model, or work on a PBIP project under source control.
-- Read the approval cards and select **Run**. Do not select **Always Run** for write operations.
 - Use `--readonly` for the first session on a model that matters.
 - Do not write the connection port in a script.
-- For the report layer, open the folder of the PBIP project in the app, use PBIP with PBIR, and save in Power BI Desktop before the agent iterates.
+- For the report layer, start a **New Agent**, then open the folder of the PBIP project, use PBIP with PBIR, and save in Power BI Desktop before the agent iterates.
 
 ## References
 
