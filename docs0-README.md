@@ -32,6 +32,126 @@ npm run validate:site
 ```
 
 
+## Cookie Banner
+
+Enable the cookie banner in `_config.yml`:
+
+```yaml
+cookie_banner: true
+cookie_policy_url: https://example.com/cookies
+privacy_url: https://example.com/privacy
+cookie_consent_required_url: https://content.okviz.com/v1/cookie/consent-required
+```
+
+The default is `false`. When enabled, Docs0 loads
+[vanilla-cookieconsent 3.1.0](https://cookieconsent.orestbida.com/)
+and adds a fixed cookie button in the bottom-left corner that opens the
+preferences dialog. Visitors can
+accept all cookies, reject optional cookies, or select categories.
+Consent is stored for six months on the documentation hostname.
+
+The banner retains the full OKVIZ configuration: English text, the Necessary,
+Functionality, Performance, and Targeting categories, all cookie tables and
+automatic cookie-clearing rules, and the bottom-left consent dialog. The provider
+name comes from `company` (or `title`), and policy links use the settings above.
+Colors follow the Docs0 theme. The catalog includes cookies used across the OKVIZ
+website; review `assets/scripts/cookie-consent.js` when adapting it to another site.
+
+The catalog also covers [Vimeo player cookies](https://help.vimeo.com/hc/en-us/articles/26080940921361-Vimeo-Player-Cookies):
+security cookies under Necessary, player settings and registration cookies under
+Functionality, and `vuid` under Performance. Cookies used by optional Vimeo features
+only apply when those features are present. Cookies on Vimeo's domains cannot be
+cleared by this site's JavaScript.
+
+`cookie_consent_required_url` enables the same location check as OKVIZ. The endpoint
+must accept a public GET request and return JSON with a boolean `required` property.
+It must allow the site's origin through CORS when hosted on another domain. The
+request sends no credentials or API secrets. The result is cached in `cc_required`
+for 30 days on the documentation hostname.
+
+When `required` is `true`, the banner asks for consent. When it is `false`, the
+banner stays closed and all categories are accepted automatically if the visitor
+has no saved choice. Existing choices are preserved, including a rejection saved
+while the location request is pending. Leaving the URL blank requests consent
+everywhere. An HTTP error, invalid response, CORS failure, or five-second timeout
+also requests consent; a failed lookup is not cached.
+
+Video consent and Draper initialization are maintained in `assets/scripts/main.js`.
+The cookie catalog and banner configuration are in `assets/scripts/cookie-consent.js`.
+Minified copies are kept alongside these JavaScript files; TypeScript and React are
+not required.
+Server-side consent logging and application telemetry remain separate integrations.
+
+Custom optional scripts must use CookieConsent's
+[script management attributes](https://cookieconsent.orestbida.com/advanced/manage-scripts.html),
+such as `type="text/plain" data-category="performance"`, or explicitly check
+`CookieConsent.acceptedCategory("performance")`. Listing a cookie in the catalog
+does not automatically block arbitrary scripts. Video embeds use the handling below.
+
+### Embedded Videos
+
+With `cookie_banner: true`, Vimeo and YouTube iframes show a placeholder until both
+Functionality and Performance cookies are accepted, matching OKVIZ. Clicking the
+placeholder opens the cookie preferences. Accepting both categories loads the
+player; withdrawing either removes it and restores the placeholder.
+
+Use lowercase iframe tags with an explicit closing tag, including when the opening
+tag spans multiple lines. Existing `.video-container` wrappers are supported:
+
+```html
+<div class="video-container">
+    <iframe src="https://player.vimeo.com/video/123456789" title="Video demonstration" allowfullscreen></iframe>
+</div>
+```
+
+During the Jekyll build, iframe markup is placed in inert templates so video players
+cannot make requests before consent, including while the location check is pending.
+The browser script restores other iframe providers immediately. YouTube's
+`youtube-nocookie.com` embeds follow the same consent rules. Local `<video>` files
+are unaffected. With the banner disabled, all embeds retain their normal behavior.
+
+## Draper Ads
+
+Set the Draper target registered for your website in `_config.yml`:
+
+```yaml
+draper_target_id: okviz-com
+draper_affiliate_tag:
+```
+
+Use `sqlbi-com` for SQLBI. Leave `draper_target_id` blank to disable ads.
+`draper_affiliate_tag` optionally supplies the affiliate tag for ad links.
+
+Place an ad anywhere in page content with an HTML tag:
+
+```html
+<draper size="300x250" />
+```
+
+`size` is the requested width and height in pixels, separated by `x`. Each value
+must be a positive integer of at most four digits. Choose a size available for
+the configured Draper target. The explicit closing form is also supported:
+
+```html
+<draper size="580x90"></draper>
+```
+
+Keep the opening tag on one line and put it on its own paragraph when writing
+Markdown. Multiple slots are supported. Examples inside Markdown code fences or
+inline code remain examples. Invalid sizes and disabled slots remain hidden.
+Slots shrink proportionally to fit the content column on narrow screens.
+
+Docs0 converts these tags through a Liquid include during the Jekyll build, so
+the self-closing form works without a custom plugin on GitHub Pages. The Draper
+1.2.0 library is included locally among the site's scripts when
+`draper_target_id` is configured. Ads are requested as valid slots enter the
+viewport.
+
+When `cookie_banner: true`, ads are requested only after Targeting consent. Revoking
+that consent reloads the page to stop the renderer and its pending requests.
+When the banner is disabled, ads load without a consent check. Ads and cookie
+controls are hidden when printing.
+
 ## Directory Structure
 
 User content is placed in folders starting with `_my` prefix (e.g. `_mydocs`, `_myassets`), this way it is easier to understand what is part of the website structure and what is not.

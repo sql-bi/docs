@@ -1,0 +1,12 @@
+{%- assign draper_fragments = include.content | split: '<draper ' -%}
+{%- for draper_fragment in draper_fragments -%}
+    {%- if forloop.first -%}
+        {{- draper_fragment -}}
+    {%- else -%}
+        {%- assign draper_tag = draper_fragment | split: '>' | first -%}
+        {%- assign draper_size = draper_tag | remove: '/' | strip | remove_first: 'size=' | remove: '"' | remove: "'" | strip -%}
+        {%- assign draper_tail = draper_fragment | remove_first: draper_tag | remove_first: '>' | remove_first: '</draper>' -%}
+        <span class="draper" data-size="{{ draper_size | escape }}" hidden></span>
+        {{- draper_tail -}}
+    {%- endif -%}
+{%- endfor -%}

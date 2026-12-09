@@ -1,5 +1,14 @@
 # Docs0 Changelog
 
+## 1.4.0 (2026-09-21)
+
+- Add an optional vanilla-cookieconsent banner with the complete OKVIZ cookie catalog and a fixed cookie button
+- Include Vimeo player cookies in the Necessary, Functionality, and Performance categories
+- Add the OKVIZ location check and consent placeholders for Vimeo and YouTube embeds
+- Maintain browser integrations directly in JavaScript, with video consent and Draper initialization in the main script
+- Add `<draper size="WIDTHxHEIGHT" />` placeholders rendered by Draper, with targeting consent when the banner is enabled
+- Include the Draper browser library locally and document configuration and consent behavior
+
 ## 1.3.0 (2026-08-26)
 
 - Generate the documentation tree once in `/assets/nav.json`, then render and cache it client-side

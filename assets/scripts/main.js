@@ -247,10 +247,140 @@ async function loadNavigation() {
 
 void loadNavigation();
 
+/** Restores embedded players only when their cookie categories are allowed. */
+function initializeVideoConsent() {
+    const videoHosts = new Set(["youtube.com", "www.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com", "youtu.be", "vimeo.com", "www.vimeo.com", "player.vimeo.com"]);
+    const videos = [];
+
+    for (const template of document.querySelectorAll("template[data-cookie-iframe]")) {
+        const iframe = template.content.querySelector("iframe");
+        let isVideo = false;
+        try {
+            const url = new URL(iframe.getAttribute("src"), window.location.href);
+            isVideo = (url.protocol === "https:" || url.protocol === "http:") && videoHosts.has(url.hostname);
+        } catch {
+            // Other embeds retain their original behavior.
+        }
+        if (!isVideo) {
+            template.replaceWith(template.content);
+            continue;
+        }
+
+        const container = document.createElement("div");
+        container.className = "video-consent";
+        if (!template.parentElement.classList.contains("video-container")) {
+            const width = Number(iframe.getAttribute("width"));
+            const height = Number(iframe.getAttribute("height"));
+            if (width > 0 && height > 0) {
+                container.style.aspectRatio = `${width} / ${height}`;
+                container.style.maxWidth = `${width}px`;
+            }
+        }
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "video-cookie-consent";
+        button.textContent = "Cookies are required to load this video. Click to change your preferences.";
+        button.addEventListener("click", showVideoPreferences);
+        container.append(button);
+        template.replaceWith(container);
+        videos.push({ container, iframe, button });
+    }
+
+    /** Opens the preferences dialog without granting consent on the visitor's behalf. */
+    function showVideoPreferences() {
+        if (typeof CookieConsent !== "undefined") {
+            CookieConsent.showPreferences();
+        }
+    }
+
+    /** Adds or removes players when Performance and Functionality consent changes. */
+    function updateVideos() {
+        const allowed = typeof CookieConsent !== "undefined" && CookieConsent.acceptedCategory("performance") && CookieConsent.acceptedCategory("functionality");
+        for (const { container, iframe, button } of videos) {
+            if (allowed && !iframe.isConnected) {
+                container.append(iframe);
+            } else if (!allowed) {
+                iframe.remove();
+            }
+            button.hidden = allowed;
+        }
+    }
+
+    window.addEventListener("cc:onConsent", updateVideos);
+    window.addEventListener("cc:onChange", updateVideos);
+    updateVideos();
+}
+
+/**
+ * Initializes validated ad slots and waits for targeting consent when enabled.
+ */
+function initializeDraper() {
+    const slots = [...document.querySelectorAll(".draper[data-size]")];
+    const targetId = document.body.dataset.draperTargetId || "";
+    const requiresConsent = document.body.dataset.cookieBanner === "true";
+    let renderer;
+    for (const slot of slots) {
+        const size = /^([1-9]\d{0,3})x([1-9]\d{0,3})$/i.exec(slot.dataset.size || "");
+        if (!size) {
+            continue;
+        }
+        slot.dataset.width = size[1];
+        slot.dataset.height = size[2];
+        slot.dataset.position = "content";
+        slot.style.width = `${size[1]}px`;
+        slot.style.aspectRatio = `${size[1]} / ${size[2]}`;
+    }
+    if (!targetId || !slots.some((slot) => slot.dataset.width)) {
+        return;
+    }
+    /** Applies the current consent before mounting the included Draper library. */
+    function updateDraper() {
+        const allowed = !requiresConsent || typeof CookieConsent !== "undefined" && CookieConsent.acceptedCategory("targeting");
+        if (!allowed) {
+            if (renderer) {
+                // A reload also cancels requests and callbacks inside the external renderer.
+                renderer.destroy();
+                window.location.reload();
+            }
+            return;
+        }
+        if (renderer) {
+            return;
+        }
+        try {
+            if (typeof Draper === "undefined") {
+                throw new Error("The Draper library is unavailable.");
+            }
+            for (const slot of slots) {
+                slot.hidden = !slot.dataset.width;
+            }
+            renderer = Draper.mountAutoRenderer({
+                selector: ".draper[data-width]",
+                targetId,
+                contentKind: "unclassified",
+                affiliateTag: document.body.dataset.draperAffiliateTag || ""
+            });
+        }
+        catch (error) {
+            console.error("Draper could not be initialized.", error);
+        }
+    }
+    window.addEventListener("cc:onConsent", updateDraper);
+    window.addEventListener("cc:onChange", updateDraper);
+    updateDraper();
+}
+
 /**
  * Initializes page behavior after the complete document and script dependencies are available.
  */
 function initializeMain() {
+    if (document.body.dataset.cookieBanner === "true") {
+        initializeVideoConsent();
+    }
+    if (document.body.dataset.draperTargetId) {
+        initializeDraper();
+    }
 
     // Header Collapsing
     const toggleH = (toggle, el)=> {

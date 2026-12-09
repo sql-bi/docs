@@ -1,0 +1,5 @@
+{%- if site.cookie_banner == true -%}
+    {{- include.content | replace: '<iframe', '<template data-cookie-iframe><iframe' | replace: '</iframe>', '</iframe></template>' -}}
+{%- else -%}
+    {{- include.content -}}
+{%- endif -%}

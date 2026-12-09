@@ -16,11 +16,7 @@ $clear-search-image-dark: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d
 $icon-version: "1.0.0";
 @font-face {
   font-family: "icons";
-  src:  url("/assets/fonts/icons.eot?ver=@{icon-version}");
-  src:  url("/assets/fonts/icons.eot?ver=@{icon-version}#iefix") format("embedded-opentype"),
-        url("/assets/fonts/icons.ttf?ver=@{icon-version}") format("truetype"),
-        url("/assets/fonts/icons.woff?ver=@{icon-version}") format("woff"),
-        url("/assets/fonts/icons.svg?ver=@{icon-version}#icons") format("svg");
+  src:  url("/assets/fonts/icons.woff?ver=@{icon-version}") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -63,6 +59,9 @@ $icon-version: "1.0.0";
 .icon, [class^="icon-"], [class*=" icon-"] {
     @include icon;
 }
+
+@mixin icon-cookie { @include icon("\e90c"); }
+.icon-cookie { @include icon-cookie; };
 
 @mixin icon-search { @include icon("\e903"); }
 .icon-search { @include icon-search; };

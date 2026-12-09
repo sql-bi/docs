@@ -19,6 +19,15 @@ github_url:
 header_link_title: 
 header_link_url: 
 
+# Cookie consent banner (vanilla-cookieconsent)
+cookie_banner: false
+cookie_policy_url:
+cookie_consent_required_url:
+
+# Draper ads - Leave target ID blank to disable ads
+draper_target_id:
+draper_affiliate_tag:
+
 # TOC heading range
 toc_h_min: 2
 toc_h_max: 2
@@ -72,3 +81,5 @@ exclude:
   - ".jekyll-cache/"
   - "package.json"
   - "package-lock.json"
+  - "node_modules/"
+  - "patches/"

@@ -20,3 +20,8 @@
 
     <div class="change-theme ctrl solo icon-theme-system" title="Change Theme"></div>
 </footer>
+{% if site.cookie_banner == true %}
+<button type="button" class="cookie-preferences-toggle" data-cc="show-preferencesModal" aria-label="Cookie Preferences" title="Cookie Preferences">
+    <span class="icon-cookie solo" aria-hidden="true"></span>
+</button>
+{% endif %}

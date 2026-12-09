@@ -51,11 +51,12 @@
         </style>
     </noscript>
 </head>
-<body class="page-{{ page.title | slugify }} {% if page.layout == 'home' %}front-site{% endif %} {% if page.body_class %}{{ page.body_class }}{% endif %}">
+<body class="page-{{ page.title | slugify }} {% if page.layout == 'home' %}front-site{% endif %} {% if page.body_class %}{{ page.body_class }}{% endif %}" data-cookie-banner="{% if site.cookie_banner == true %}true{% else %}false{% endif %}" data-draper-target-id="{{ site.draper_target_id | escape }}" data-draper-affiliate-tag="{{ site.draper_affiliate_tag | escape }}">
 
     {% include header.html %}
 
-    {{ content }}
+    {% capture page_content %}{% include draper.html content=content %}{% endcapture %}
+    {% include cookie-videos.html content=page_content %}
     
     {% include footer.html %}
 
@@ -69,5 +70,12 @@
     <script src="/assets/scripts/split.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <script src="/assets/scripts/my.js"></script>
+    {% if site.cookie_banner == true %}
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.1.0/dist/cookieconsent.umd.js" defer></script>
+    <script src="{{ '/assets/scripts/cookie-consent.js' | relative_url }}" data-company="{{ site.company | default: site.title | escape }}" data-cookie-policy-url="{{ site.cookie_policy_url | escape }}" data-privacy-url="{{ site.privacy_url | escape }}" data-consent-required-url="{{ site.cookie_consent_required_url | escape }}" defer></script>
+    {% endif %}
+    {% if site.draper_target_id and site.draper_target_id != empty %}
+    <script src="{{ '/assets/scripts/draper.min.js' | relative_url }}" defer></script>
+    {% endif %}
 </body>
 </html>

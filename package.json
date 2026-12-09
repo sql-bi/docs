@@ -1,7 +1,7 @@
 {
     "name": "Docs0",
-    "version": "1.3.0",
-    "lastUpdated": "2026-08-26",
+    "version": "1.4.0",
+    "lastUpdated": "2026-09-21",
     "scripts": {
         "run:incremental": "bundle exec jekyll serve --incremental --port 4001",
         "run:full": "bundle exec jekyll serve --port 4001",

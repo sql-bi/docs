@@ -20,6 +20,8 @@ This page collects the comparison that helps you pick one, and a self-contained 
 
 [**AI hosts for Power BI Desktop: a comparison**](comparison.md) puts installation and account, registration of the MCP server, and support for the report authoring skill in three tables. It is the shortest way to choose before you start a setup.
 
+<draper size="970x90" />
+
 ## Setup guides
 
 | | Vendor | Setup guides |

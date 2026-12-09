@@ -20,6 +20,15 @@ github_url: https://github.com/sql-bi/docs
 header_link_title: 
 header_link_url: 
 
+# Cookie consent banner (vanilla-cookieconsent)
+cookie_banner: true
+cookie_policy_url: https://www.sqlbi.com/privacy/
+cookie_consent_required_url: https://content.okviz.com/v1/cookie/consent-required
+
+# Draper ads - Leave target ID blank to disable ads
+draper_target_id: sqlbi-com
+draper_affiliate_tag: 
+
 # TOC heading range
 toc_h_min: 2
 toc_h_max: 3

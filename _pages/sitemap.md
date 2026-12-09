@@ -1,7 +1,6 @@
 ---
 layout:         page-no-nav
 title:          Sitemap
-description:    Browse all pages in this documentation site.
 permalink:      /sitemap/
 no_date:        true
 nodraft:        true
