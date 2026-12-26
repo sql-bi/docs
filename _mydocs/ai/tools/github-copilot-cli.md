@@ -19,7 +19,7 @@ At the end you have an agent in the terminal that reads and writes the semantic 
 
 - **Power BI Desktop**, installed.
 - **[Node.js](https://nodejs.org/en/download) 22 or later**. GitHub Copilot CLI requires it when installed with npm, and the Power BI Authoring MCP server is started with `npx`, which is part of Node.js. A new machine does not have it, so step 1 installs it.
-- **[PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) 7 or later** on Windows. GitHub documents PowerShell 6 as the minimum, the Skills for Fabric documentation asks for PowerShell 7. Install 7, in step 1.
+- **[PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows) 7 or later** on Windows. GitHub documents PowerShell 6 as the minimum, the Skills for Fabric documentation asks for PowerShell 7. Install 7, in step 1.
 - The **[Microsoft Visual C++ Redistributable x64](https://aka.ms/vc14/vc_redist.x64.exe)**. GitHub Copilot CLI does not run without it, and a new installation of Windows does not always have it. Step 2 installs it.
 - A **GitHub account**. Free to create. Step 5 asks for it.
 - **[Git for Windows](https://git-scm.com/downloads/win)**. The marketplace of the skills is downloaded with `git`, and Windows does not include it. Step 11 installs it.
@@ -77,7 +77,7 @@ The command returns the version you installed. The LTS installer provides 22 or 
 **PowerShell 7.**
 
 <!-- options -->
-Choose one of the two methods. The [installation page](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) of Microsoft documents the others, including the MSI package.
+Choose one of the two methods. The [installation page](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows) of Microsoft documents the others, including the MSI package.
 
 **Option 1: the Microsoft Store.** Install it from [the Store page](https://www.microsoft.com/store/apps/9MZ1SNWT0N5D), which requires no administrator rights.
 
@@ -560,7 +560,7 @@ These are the rules we suggest applying:
 - [Download Node.js](https://nodejs.org/en/download): the LTS installer and the standalone archive, both providing `npm` and `npx`.
 - [Schniz/fnm](https://github.com/Schniz/fnm): the Fast Node Manager, one of the options that does not require administrator rights.
 - [Scoop](https://scoop.sh/): the package manager that installs in the user profile.
-- [Installing PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows): the Microsoft Store, WinGet, and MSI methods.
+- [Installing PowerShell on Windows](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows): the Microsoft Store, WinGet, and MSI methods.
 - [Install GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli): the installation methods and the sign-in process.
 - [Adding MCP servers for GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers): the `copilot mcp add` command and the configuration files.
 - [GitHub Copilot CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference): the slash commands of the interactive session.
