@@ -202,7 +202,7 @@ claude mcp list
 3. Sign in. A browser window opens, you sign in, and the control returns to the terminal. If the browser shows a code, paste it in the client. The command `/login` repeats the operation later.
 4. Answer the **trust prompt** for the folder.
 
-The permission modes change with `Shift+Tab`, and the command `/permissions` opens the list of the rules. Keep the default mode, so that every write asks for a confirmation.
+The permission modes change with `Shift+Tab`, and the command `/permissions` opens the list of the rules. The client starts in **auto mode** by default, where a classifier reviews the actions instead of you. Press `Shift+Tab` until the status bar shows `manual mode on`, so that every write asks for a confirmation.
 
 ## Step 6: connect to Power BI Desktop
 
@@ -246,7 +246,13 @@ The session started in read-only mode, so the next prompt would fail. Remove the
 
    Keep the `--accepteula` argument. It accepts the license terms, as in the first registration.
 
-4. Start `claude` again and connect again, as in step 6.
+4. Start the client again in Manual mode:
+
+   ```text
+   claude --permission-mode manual
+   ```
+
+5. Connect again, as in step 6.
 
 Then send this prompt:
 
