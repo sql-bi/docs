@@ -214,6 +214,8 @@ codex mcp list
 
 A browser window opens, you sign in, and the control returns to the terminal.
 
+Since version 0.180, Codex CLI can send the approval requests to an automatic reviewer instead of to you. This is the default in a trusted folder. Enter `/permissions` and select **Ask for approval**, so that you confirm each write yourself.
+
 ## Step 6: connect to Power BI Desktop
 
 Send this prompt:
@@ -259,7 +261,7 @@ The session started in read-only mode, so the next prompt would fail. Remove the
 4. Start the client again, allowing the writes in the folder:
 
    ```text
-   codex --sandbox workspace-write --ask-for-approval on-request
+   codex --sandbox workspace-write --ask-for-approval on-request -c approvals_reviewer=user
    ```
 
 5. Connect again, as in step 6.
@@ -272,7 +274,7 @@ Create a measure that returns the Sales Amount of the previous year using the sa
 
 The measure appears in Power BI Desktop without a refresh. Each write operation raises a confirmation prompt. The same approach applies to bulk operations, like format strings and display folders on hundreds of objects in a single request.
 
-The sandbox of Codex CLI has three levels, `read-only`, `workspace-write`, and `danger-full-access`. The `--ask-for-approval` argument accepts two values, `on-request` and `never`. The pair used above is the one we suggest for this scenario. Codex no longer supports the `untrusted` approval policy. If your `config.toml` contains `approval_policy = "untrusted"`, remove that line, because it can prevent the client from starting. The older `--full-auto` argument was removed, and the client rejects it.
+The sandbox of Codex CLI has three levels, `read-only`, `workspace-write`, and `danger-full-access`. The `--ask-for-approval` argument accepts two values, `on-request` and `never`. The pair used above is the one we suggest for this scenario. The `-c approvals_reviewer=user` argument sends the approval requests to you. Without it, version 0.180 and later use the automatic reviewer by default with this pair, and a write can run without a prompt. Codex no longer supports the `untrusted` approval policy. If your `config.toml` contains `approval_policy = "untrusted"`, remove that line, because it can prevent the client from starting. The older `--full-auto` argument was removed, and the client rejects it.
 
 ## Step 9: prepare Power BI Desktop for the report layer
 
