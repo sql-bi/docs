@@ -165,7 +165,7 @@ The title bar shows **ContosoDemo10k**. You use that name in step 6.
 
 Use the **Codex** or the **Work** surface for all the sessions of this guide. The **Chat** surface does not show the tools of a local MCP server, such as the Power BI Authoring MCP server.
 
-Below the box where you write, the **Ask for approval** option controls the checkpoints. Keep it active for this setup.
+Below the box where you write, an option controls the checkpoints. In Codex, the default is **Approve for me**, where an automatic reviewer evaluates the approval requests. Select **Ask for approval** for this setup, so that you confirm each write yourself.
 
 The permission profiles are three: `read-only`, `workspace`, which allows the writes inside the folder you opened, and `danger-full-access`, which removes the limits. The second one is the profile of this setup.
 
