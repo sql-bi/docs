@@ -169,16 +169,15 @@ A Project is the configuration of the folders that define the environment of the
 
 The permissions of an operation are evaluated on three lists, **Deny**, **Ask**, and **Allow**, in this order of precedence. The tools of an MCP server are in **Ask** by default, so each call waits for your confirmation. Keep that default for this setup.
 
-The approval settings are in **Settings > General > Global Permissions**. The **Permission Preset** list sets how much the agent does without asking. It has up to four values:
+The approval settings are in **Settings > Permissions**. The **Permission Preset** list sets how much the agent does without asking. It has up to three values:
 
-- **Request Review** asks for your approval before every terminal command. The agent reads and writes the files of the Project without asking, and asks before it accesses files outside the folders of the Project. This is the reason for which step 12 adds the folder of the report.
-- **Default** runs the terminal commands in an isolated sandbox, and asks for your approval when a command must run outside the sandbox.
+- **Request Review** is the default. It runs the terminal commands in an isolated sandbox, and asks for your approval when a command must run outside the sandbox. When the sandbox is not available, it asks before every terminal command. The agent reads and writes the files of the Project without asking, and asks before it accesses files outside the folders of the Project. This is the reason for which step 12 adds the folder of the report.
 - **Auto** also uses the sandbox, and decides automatically which commands outside the sandbox need your approval.
 - **Turbo** runs all commands without restrictions and gives access to every file and MCP tool. We do not recommend it for this setup.
 
-**Default** and **Auto** need the terminal sandbox. When the sandbox is not available on the computer, the list shows only **Request Review** and **Turbo**, and the description under **Permission Preset** says so. In this case, Antigravity uses **Request Review**.
+**Auto** needs the terminal sandbox. When the sandbox is not available on the computer, use **Request Review**.
 
-Keep **Permission Preset** on **Request Review**, or on **Default** when it is available. The tools of the MCP server stay in **Ask** with every preset except **Turbo**.
+Keep **Permission Preset** on **Request Review**. The tools of the MCP server stay in **Ask** with every preset except **Turbo**.
 
 The **Tool Permissions** row is available with every preset. Select **Open** to edit the three lists. The page has three groups, each one with an **Open** button: **File Access Rules**, **Terminal Commands**, and **MCP Tools**. A rule that you add there has priority over the preset.
 
@@ -286,7 +285,7 @@ The measure appears in Power BI Desktop without a refresh. Each write operation 
 
 The tools of an MCP server are in **Ask** by default. To make this explicit, add a rule for the server:
 
-1. Open **Settings > General > Global Permissions**.
+1. Open **Settings > Permissions**.
 2. In the **Tool Permissions** row, select **Open**.
 3. In the **MCP Tools** row, select **Open**.
 4. Select **Add**.
@@ -390,7 +389,7 @@ The MCP server manages the semantic model folder. The authoring skill reads and 
 
 Before this step, relax the security settings. A report page is not a single operation: the skill writes the JSON files of the report, runs `powerbi-report-author` to validate them, and calls the Power BI Desktop Bridge to reload the project and to capture a screenshot, and it repeats the sequence at every iteration. With a confirmation at every command, one page costs a dozen of them, and the agent waits at each one.
 
-1. Open **Settings > General > Global Permissions**.
+1. Open **Settings > Permissions**.
 2. In the **Tool Permissions** row, select **Open**.
 3. In the **Terminal Commands** group, select **Open**.
 4. Add an **allow** rule with the value `command(powerbi-report-author)`.
@@ -505,10 +504,10 @@ If Notepad asks to create the file, select **Yes**. Then continue from the JSON 
 Antigravity does not find `npx`, because a desktop application does not inherit the path of your command prompt, and because `npx` is a `.cmd` script on Windows. Use the form with `cmd` of step 5, or the absolute path of the executable of the alternative installation methods.
 
 **The agent asks a confirmation at every command while it writes the report.**
-The **Request Review** preset asks for approval before every terminal command, and the skill runs several commands per iteration. Add **allow** rules for the commands in **Tool Permissions > Terminal Commands**, as in step 13. Remove them when you return to the model.
+Without the terminal sandbox, the **Request Review** preset asks for approval before every terminal command, and the skill runs several commands per iteration. Add **allow** rules for the commands in **Tool Permissions > Terminal Commands**, as in step 13. Remove them when you return to the model.
 
 **The Settings page has no Agent Settings section.**
-The Windows application does not have it. The approval settings are in **Settings > General > Global Permissions**. The **Agent Behavior** section, below it, contains only **Plan Review Policy**.
+The Windows application does not have it. The approval settings are in **Settings > Permissions**.
 
 **The agent does not see the files of the project.**
 The folder is not part of the Project. Add it, in the configuration of the folders of the Project, and send the prompt again. See step 4.
