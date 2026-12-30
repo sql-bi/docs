@@ -2,16 +2,16 @@
 layout:      page
 title:       "AI hosts for Power BI Desktop: a comparison"
 menu_title:  "Comparison of the clients"
-description: "How eleven AI clients install on Windows, how each one registers the Power BI Authoring MCP server, and which of them can run the Power BI report authoring skill."
+description: "How twelve AI clients install on Windows, how each one registers the Power BI Authoring MCP server, and which of them can run the Power BI report authoring skill."
 published:   true
 order:       /00
-modified:    2026-12-06
+modified:    2026-12-30
 ---
 *This article compares the AI clients that connect to Power BI Desktop through the Power BI Authoring MCP server on Windows, to choose one before starting a setup.*
 
 MCP stands for Model Context Protocol. The **Power BI Authoring MCP server** is the same npm package in every row of the tables below, `@microsoft/powerbi-modeling-mcp`, started with `npx` as a local process. What changes between the clients is how you declare it, how you approve what it does, and whether the client can also run the **Power BI report authoring skill**, which works on the report of a PBIP project. PBIP stands for Power BI Project.
 
-All eleven clients support a local MCP server on Windows. **Node.js** is a requirement in every row, because the server is started with `npx`.
+All twelve clients support a local MCP server on Windows. **Node.js** is a requirement in every row, because the server is started with `npx`.
 
 ## At a glance
 
@@ -28,6 +28,7 @@ All eleven clients support a local MCP server on Windows. **Node.js** is a requi
 | <img src="images/grok.svg" alt="Grok" width="18" height="18" class="naked nozoom nomargin"> | Grok Build desktop app | free | yes | manual |
 | <img src="images/kiro.svg" alt="Kiro" width="18" height="18" class="naked nozoom nomargin"> | Kiro | free | yes | manual |
 | <img src="images/qwen.png" alt="Qwen" width="18" height="18" class="naked nozoom nomargin"> | Qwen Code | paid | yes | manual |
+| <img src="images/meta.svg" alt="Meta" width="18" height="18" class="naked nozoom nomargin"> | Muse Code | paid | yes | manual |
 
 **Plan**: the account that the client requires to use an MCP server; the free plans have limits: weekly rate limits for Google Antigravity, monthly credits for Kiro, and an allowance of GitHub AI Credits for Copilot Free, used by Visual Studio Code and GitHub Copilot CLI. **Model edit**: the semantic model, through the Power BI Authoring MCP server. **Report edit**: the report of a PBIP project, through the report authoring skill, installed from a plugin marketplace (*plugin*) or with a manual copy of the skill folders (*manual*). The sections below detail every column.
 
@@ -46,8 +47,9 @@ All eleven clients support a local MCP server on Windows. **Node.js** is a requi
 | Grok Build desktop app | no | download from cursor.com/download, or `winget install --id Anysphere.Cursor --exact --scope user` | Grok Build account, free plan included |
 | Kiro | no | download from kiro.dev, or `winget install -e --id Amazon.Kiro` | GitHub, Google, or AWS, free plan included |
 | Qwen Code | no | installer of the project, or `npm install -g @qwen-code/qwen-code@latest` | Qwen Plus or Pro subscription, or paid key of a supported provider |
+| Muse Code | no | installer of Meta, `irm https://dev.meta.ai/install.ps1 \| iex` | Meta, Muse Code subscription, or Meta Model API key with pay-as-you-go billing |
 
-Three of the eleven are published in the Microsoft Store. Nine of them are on WinGet, and five are npm packages, so a machine without administrator rights installs most of them in the user profile.
+Three of the twelve are published in the Microsoft Store. Nine of them are on WinGet, and five are npm packages, so a machine without administrator rights installs most of them in the user profile.
 
 ## Registration of the MCP server
 
@@ -64,6 +66,7 @@ Three of the eleven are published in the Microsoft Store. Nine of them are on Wi
 | Grok Build desktop app | the file `mcp.json` | `%USERPROFILE%\.cursor\mcp.json` | JSON |
 | Kiro | the MCP Servers panel | `%USERPROFILE%\.kiro\settings\mcp.json` | JSON |
 | Qwen Code | `qwen mcp add` | `%USERPROFILE%\.qwen\settings.json` | JSON |
+| Muse Code | `muse mcp add` | `%USERPROFILE%\.config\muse\settings.json` | JSON |
 
 Every manual registration in the guides includes the `--accepteula` argument, which accepts the [license terms](https://go.microsoft.com/fwlink/?LinkId=2381247) of the server. Version 1.0 and later of the server require this acceptance before the first use. The ChatGPT desktop app installs the server with the **powerbi-authoring** plugin, which does not include that argument. Accept the license terms in the chat.
 
@@ -88,6 +91,7 @@ The report layer requires the **powerbi-authoring** plugin, published by Microso
 | Google Antigravity | copy in `.gemini\config\skills`, or in `.agents\skills` | no |
 | Kiro | copy in `.kiro\skills` | no |
 | Qwen Code | copy in `.qwen\skills` | no |
+| Muse Code | copy in `.agents\skills`; the plugin commands of Muse Code do not install **powerbi-authoring** | no |
 
 The skills use the same `SKILL.md` format in every client, which is why the manual copy works at all. The ChatGPT desktop app row and the Codex plugin commands in the Codex CLI row are documented by OpenAI, not by Microsoft. The other rows marked as not documented are combinations that nobody tests: they can stop working with any update of the repository.
 
@@ -100,8 +104,8 @@ npm install -g @microsoft/powerbi-report-authoring-cli@latest @microsoft/powerbi
 ## How to choose
 
 - **The shortest path to the report layer** is GitHub Copilot CLI, Claude Code, or Codex CLI, because the plugin installs with two commands. Microsoft documents the first two. The ChatGPT desktop app adds the marketplace and installs **powerbi-authoring** from **Plugins**, and the plugin also installs the MCP server.
-- **The shortest path to the semantic model only** is any of the eleven. The prompt that connects to Power BI Desktop is the same everywhere.
-- **On a managed machine without administrator rights**, prefer a client that installs in the user profile: the npm packages, the installers of Anthropic, OpenAI, and SpaceXSI, and the Microsoft Store version of the ChatGPT desktop app.
+- **The shortest path to the semantic model only** is any of the twelve. The prompt that connects to Power BI Desktop is the same everywhere.
+- **On a managed machine without administrator rights**, prefer a client that installs in the user profile: the npm packages, the installers of Anthropic, OpenAI, Meta, and SpaceXSI, and the Microsoft Store version of the ChatGPT desktop app.
 - **If you already use Claude Code**, Grok Build reuses its configuration, including the marketplaces and the MCP servers.
 - **If you want to see the state of the connection**, Google Antigravity, Kiro, and the Claude desktop application show it in a panel, the command-line clients show it with a command.
 
@@ -128,5 +132,6 @@ npm install -g @microsoft/powerbi-report-authoring-cli@latest @microsoft/powerbi
 - [MCP in the Grok Build desktop app](https://docs.grok.com/build/agents-window/mcp): the file `mcp.json`, its locations, and the approval of a tool.
 - [MCP configuration in Kiro](https://kiro.dev/docs/mcp/configuration/): the two files and every property.
 - [MCP servers in Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/): the JSON schema and the approval of a project server.
+- [MCP servers in Muse Code](https://dev.meta.ai/docs/muse-code/extending): the settings file, the transports, and the approval of a read-only tool.
 
 *The content of this article was verified in September 2026. Command names, installation channels, and plan boundaries change often in this area, so the linked documentation is the authority.*
