@@ -29,7 +29,7 @@ This page collects the comparison that helps you pick one, and a self-contained 
 | <img src="images/openai.png" alt="OpenAI" width="32" class="naked nozoom"> | OpenAI | [The ChatGPT desktop app](chatgpt-desktop.md)<br>[Codex CLI](codex-cli.md) |
 | <img src="images/anthropic.jpg" alt="Anthropic" width="32" class="naked nozoom"> | Anthropic | [Claude Code Desktop](claude-code-desktop.md)<br>[Claude Code](claude-code.md) |
 | <img src="images/vscode.png" alt="Visual Studio Code" width="32" class="naked nozoom"> | Microsoft | [Visual Studio Code](vscode.md) |
-| <img src="images/microsoft-copilot.svg" alt="Microsoft Copilot" width="32" class="naked nozoom"> | Microsoft | [Microsoft Copilot](microsoft-copilot.md) (*no setup guide yet) |
+| <img src="images/microsoft-copilot.svg" alt="Microsoft Copilot" width="32" class="naked nozoom"> | Microsoft | [Microsoft Copilot](microsoft-copilot.md) (*no Power BI Desktop setup yet) |
 | <img src="images/github.svg" alt="GitHub" width="32" class="naked nozoom"> | GitHub | [GitHub Copilot CLI](github-copilot-cli.md) |
 | <img src="images/antigravity.png" alt="Google Antigravity" width="32" class="naked nozoom"> | Google | [Google Antigravity](antigravity.md) |
 | <img src="images/grok.svg" alt="Grok" width="32" class="naked nozoom"> | SpaceXSI | [Grok Build desktop app](grok-build-desktop.md)<br>[Grok Build](grok-build.md) |
@@ -38,7 +38,7 @@ This page collects the comparison that helps you pick one, and a self-contained 
 
 <small>Product names and logos are trademarks of their respective owners. SQLBI is not affiliated with them.</small>
 
->> **Microsoft Copilot** is in the table for completeness, without a setup guide. As of September 2026 it does not create the objects of a semantic model in Power BI Desktop, so it cannot follow the exercises of the courses. [More details about the reasons, and what we will do when that changes](microsoft-copilot.md).
+>> **Microsoft Copilot** is in the table for completeness, without a setup guide. As of December 2026 its Power BI Authoring plugin works on semantic models in Fabric workspaces, not on a model open in Power BI Desktop, so it cannot follow the exercises of the courses. [More details, and what we will do when that changes](microsoft-copilot.md).
 
 
 
